@@ -75,7 +75,15 @@
         "Anglais"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-05-21",
+        "end": "2027-06-25",
+        "language": "",
+        "format": "Hybride : 21 et 28 mai, 4, 11, 18 et 25 juin 2027 (8h–12h, en présentiel) + e-learning",
+        "eventId": ""
+      }
+    ]
   },
   "en": {
     "postId": 32682,
@@ -115,6 +123,14 @@
         "Anglais"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-05-21",
+        "end": "2027-06-25",
+        "language": "",
+        "format": "Hybrid: 21 & 28 May, 4, 11, 18 & 25 June 2027 (8am–12pm, classroom) + e-learning",
+        "eventId": ""
+      }
+    ]
   }
 }

@@ -77,7 +77,15 @@
         "Anglais"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-05-25",
+        "end": "2027-05-27",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
   },
   "en": {
     "postId": 32691,
@@ -118,6 +126,14 @@
         "Anglais"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-05-25",
+        "end": "2027-05-27",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
   }
 }

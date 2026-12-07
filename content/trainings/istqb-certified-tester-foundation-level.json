@@ -81,6 +81,34 @@
         "language": "",
         "format": "Live Virtual Classroom, Onsite",
         "eventId": "43153"
+      },
+      {
+        "start": "2027-02-02",
+        "end": "2027-02-04",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-06-08",
+        "end": "2027-06-10",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-09-21",
+        "end": "2027-09-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-11-30",
+        "end": "2027-12-02",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
       }
     ]
   },
@@ -128,6 +156,34 @@
         "language": "",
         "format": "Live Virtual Classroom, Onsite",
         "eventId": "43155"
+      },
+      {
+        "start": "2027-02-02",
+        "end": "2027-02-04",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-06-08",
+        "end": "2027-06-10",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-09-21",
+        "end": "2027-09-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-11-30",
+        "end": "2027-12-02",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
       }
     ]
   }

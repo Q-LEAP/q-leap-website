@@ -60,7 +60,22 @@
         "Français"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-04-20",
+        "end": "2027-04-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-10-12",
+        "end": "2027-10-15",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
   },
   "en": {
     "postId": 39613,
@@ -99,6 +114,21 @@
         "Français"
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "start": "2027-04-20",
+        "end": "2027-04-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-10-12",
+        "end": "2027-10-15",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
   }
 }
