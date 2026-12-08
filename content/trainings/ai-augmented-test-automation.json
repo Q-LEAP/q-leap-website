@@ -1,0 +1,160 @@
+{
+  "order": 1,
+  "status": "published",
+  "image": {
+    "card": {
+      "src": "assets/images/2023/12/formation-non-certifiante25-850x600.png",
+      "srcset": [
+        "assets/images/2023/12/formation-non-certifiante25.png 850w",
+        "assets/images/2023/12/formation-non-certifiante25-300x212.png 300w",
+        "assets/images/2023/12/formation-non-certifiante25-768x542.png 768w",
+        "assets/images/2023/12/formation-non-certifiante25-370x261.png 370w",
+        "assets/images/2023/12/formation-non-certifiante25-840x593.png 840w",
+        "assets/images/2023/12/formation-non-certifiante25-410x289.png 410w"
+      ],
+      "sizes": "(max-width: 850px) 100vw, 850px",
+      "width": 850,
+      "height": 600
+    },
+    "social": "assets/images/2023/12/formation-non-certifiante25.png",
+    "socialUrl": "/assets/images/2023/12/formation-non-certifiante25.png"
+  },
+  "imageEn": {
+    "card": {
+      "src": "assets/images/2023/12/formation-non-certifiante25-850x600.png",
+      "srcset": [
+        "assets/images/2023/12/formation-non-certifiante25.png 850w",
+        "assets/images/2023/12/formation-non-certifiante25-300x212.png 300w",
+        "assets/images/2023/12/formation-non-certifiante25-768x542.png 768w",
+        "assets/images/2023/12/formation-non-certifiante25-370x261.png 370w",
+        "assets/images/2023/12/formation-non-certifiante25-840x593.png 840w",
+        "assets/images/2023/12/formation-non-certifiante25-410x289.png 410w"
+      ],
+      "sizes": "(max-width: 850px) 100vw, 850px",
+      "width": 850,
+      "height": 600
+    },
+    "social": "assets/images/2023/12/formation-non-certifiante25.png",
+    "socialUrl": "/assets/images/2023/12/formation-non-certifiante25.png"
+  },
+  "fr": {
+    "postId": 50003,
+    "slug": "ai-augmented-test-automation-formation",
+    "title": "AI-Augmented Test Automation - Automatiser ses tests avec l’IA",
+    "seoTitle": "AI-Augmented Test Automation - Automatiser ses tests avec l’IA - Q-Leap",
+    "published": "2026-12-08T07:39:19",
+    "modified": "",
+    "description": "<p>Formation pratique. Apprenez à <strong>construire et maintenir vos tests automatisés avec l’IA</strong>. Pendant 2 jours, à <strong>95 % en pratique</strong>, vous mettez l’IA au service de votre automatisation des tests, de l’écriture des tests à leur maintenance.</p>\n<p>La formation se suit seule ou dans la continuité de notre formation certifiante <a href=\"/trainings/tester-avec-lia-generative-formation-certifiante-istqb/\">Tester avec l’IA générative (ISTQB® CT-GenAI)</a>, dont elle prolonge la pratique.</p>\n<p>Formation non certifiante, sans examen. Elle peut être organisée rapidement dès 2 participants, au prix du catalogue.</p>",
+    "price": "1 800.00€ HTVA",
+    "duration": "2 jours",
+    "languages": "EN, FR",
+    "format": "",
+    "certificate": "Sans examen",
+    "programPdf": "",
+    "syllabusPdf": "",
+    "contactForm": "2",
+    "taxonomyClasses": [
+      "taxonomy_training-intelligence-artificielle-ia"
+    ],
+    "filters": {
+      "theme": [
+        "Intelligence Artificielle (IA)",
+        "Automatisation"
+      ],
+      "niveau": [
+        "Intermédiaire"
+      ],
+      "format": [
+        "Présentiel (Luxembourg)",
+        "Live Virtual Class"
+      ],
+      "language": [
+        "Français",
+        "Anglais"
+      ]
+    },
+    "sessions": [
+      {
+        "start": "2027-03-18",
+        "end": "2027-03-19",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-06-01",
+        "end": "2027-06-02",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-10-20",
+        "end": "2027-10-21",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
+  },
+  "en": {
+    "postId": 50004,
+    "slug": "ai-augmented-test-automation-training",
+    "title": "AI-Augmented Test Automation - Building automated tests with AI",
+    "seoTitle": "AI-Augmented Test Automation - Building automated tests with AI - Q-Leap",
+    "published": "2026-12-08T07:39:19",
+    "modified": "",
+    "description": "<p>Hands-on training. Learn how to <strong>build and maintain your automated tests with AI</strong>. Over 2 days, <strong>95% hands-on</strong>, you put AI to work for your test automation, from writing tests to maintaining them.</p>\n<p>The course can be taken on its own or as a follow-on to our certification course <a href=\"/en/trainings/testing-with-generative-ai-istqb-certification-course/\">Testing with generative AI (ISTQB® CT-GenAI)</a>, taking its practice further.</p>\n<p>Non-certifying course, with no exam. It can be scheduled quickly from 2 participants, at catalogue price.</p>",
+    "price": "1 800.00€ EXCL. VAT",
+    "duration": "2 days",
+    "languages": "EN, FR",
+    "format": "",
+    "certificate": "No exam",
+    "programPdf": "",
+    "syllabusPdf": "",
+    "contactForm": "2",
+    "taxonomyClasses": [
+      "taxonomy_training-intelligence-artificielle-ia"
+    ],
+    "filters": {
+      "theme": [
+        "Intelligence Artificielle (IA)",
+        "Automatisation"
+      ],
+      "niveau": [
+        "Intermédiaire"
+      ],
+      "format": [
+        "Présentiel (Luxembourg)",
+        "Live Virtual Class"
+      ],
+      "language": [
+        "Français",
+        "Anglais"
+      ]
+    },
+    "sessions": [
+      {
+        "start": "2027-03-18",
+        "end": "2027-03-19",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-06-01",
+        "end": "2027-06-02",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      },
+      {
+        "start": "2027-10-20",
+        "end": "2027-10-21",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
+  }
+}

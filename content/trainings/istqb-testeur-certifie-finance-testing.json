@@ -1,0 +1,136 @@
+{
+  "order": 7,
+  "status": "published",
+  "image": {
+    "card": {
+      "src": "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-850x600.png",
+      "srcset": [
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png 850w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-300x212.png 300w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-768x542.png 768w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-370x261.png 370w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-840x593.png 840w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-410x289.png 410w"
+      ],
+      "sizes": "(max-width: 850px) 100vw, 850px",
+      "width": 850,
+      "height": 600
+    },
+    "social": "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png",
+    "socialUrl": "/assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png"
+  },
+  "imageEn": {
+    "card": {
+      "src": "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-850x600.png",
+      "srcset": [
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png 850w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-300x212.png 300w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-768x542.png 768w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-370x261.png 370w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-840x593.png 840w",
+        "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing-410x289.png 410w"
+      ],
+      "sizes": "(max-width: 850px) 100vw, 850px",
+      "width": 850,
+      "height": 600
+    },
+    "social": "assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png",
+    "socialUrl": "/assets/images/2023/12/ISTQB-Certified-Tester-Finance-Testing.png"
+  },
+  "fr": {
+    "postId": 50001,
+    "slug": "istqb-testeur-certifie-finance-testing",
+    "title": "ISTQB® Testeur Certifié - Finance Testing",
+    "seoTitle": "ISTQB® Testeur Certifié - Finance Testing - Q-Leap",
+    "published": "2026-12-08T07:39:19",
+    "modified": "",
+    "description": "<p>La certification <strong>ISTQB® Testeur Certifié Finance Testing (CT-FT)</strong> s’adresse aux professionnels du test et de la qualité qui travaillent pour des banques, des assurances, des prestataires de paiement, des fintechs ou des organismes de régulation : testeurs, analystes de test, test managers, business analysts et développeurs, mais aussi responsables conformité, auditeurs et profils risques IT.</p>\n<p>En 2 jours, vous apprendrez à tester des systèmes financiers critiques en tenant compte de leurs <strong>exigences réglementaires</strong>, de leurs <strong>risques</strong> et de la <strong>sensibilité de leurs données</strong> :</p>\n<p>• le fonctionnement du secteur financier, de ses institutions, systèmes et processus ;<br />\n• les tests de conformité : réglementations, auditabilité, traçabilité et documentation ;<br />\n• le test basé sur les risques métier, techniques et réglementaires ;<br />\n• l’exactitude, la cohérence, la réconciliation et la protection des données (masquage, anonymisation) ;<br />\n• les tests fonctionnels et non fonctionnels : performance, fiabilité, sécurité, disponibilité, et la place de l’IA générative ;<br />\n• l’automatisation des tests sur des systèmes existants comme modernes, dans un environnement réglementé.</p>\n<p>Certifiante ISTQB®, la formation prépare à l’examen officiel (40 questions, 60 minutes), compris dans le prix. La certification ISTQB® Testeur Certifié Niveau Fondation (CTFL) est un prérequis.</p>",
+    "price": "1 800.00€ HTVA",
+    "duration": "2 jours",
+    "languages": "EN, FR",
+    "format": "",
+    "certificate": "Examen compris",
+    "programPdf": "",
+    "syllabusPdf": "",
+    "contactForm": "2",
+    "taxonomyClasses": [
+      "taxonomy_training-certifications-testing"
+    ],
+    "filters": {
+      "theme": [
+        "Certifications en Testing (ISTQB)"
+      ],
+      "niveau": [
+        "Intermédiaire"
+      ],
+      "format": [
+        "Présentiel (Luxembourg)",
+        "Live Virtual Class"
+      ],
+      "certification": [
+        "Avec certification"
+      ],
+      "language": [
+        "Français",
+        "Anglais"
+      ]
+    },
+    "sessions": [
+      {
+        "start": "2027-06-22",
+        "end": "2027-06-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
+  },
+  "en": {
+    "postId": 50002,
+    "slug": "istqb-certified-tester-finance-testing",
+    "title": "ISTQB® Certified Tester - Finance Testing",
+    "seoTitle": "ISTQB® Certified Tester - Finance Testing - Q-Leap",
+    "published": "2026-12-08T07:39:19",
+    "modified": "",
+    "description": "<p>The <strong>ISTQB® Certified Tester Finance Testing (CT-FT)</strong> certification is aimed at testing and quality professionals working for banks, insurers, payment providers, fintechs or regulators: testers, test analysts, test managers, business analysts and developers, as well as compliance officers, auditors and IT risk professionals.</p>\n<p>Over 2 days, you will learn how to test critical financial systems while taking into account their <strong>regulatory requirements</strong>, their <strong>risks</strong> and the <strong>sensitivity of their data</strong>:</p>\n<p>• how the financial industry, its institutions, systems and processes work;<br />\n• compliance testing: regulations, auditability, traceability and documentation;<br />\n• risk-based testing driven by business, technical and regulatory risks;<br />\n• data accuracy, consistency, reconciliation and protection (masking, anonymisation);<br />\n• functional and non-functional testing: performance, reliability, security, availability, and the role of generative AI;<br />\n• test automation on both legacy and modern systems, in a regulated environment.</p>\n<p>As an ISTQB® certification course, it prepares you for the official exam (40 questions, 60 minutes), included in the price. The ISTQB® Certified Tester Foundation Level (CTFL) certification is a prerequisite.</p>",
+    "price": "1 800.00€ EXCL. VAT",
+    "duration": "2 days",
+    "languages": "EN, FR",
+    "format": "",
+    "certificate": "Exam included",
+    "programPdf": "",
+    "syllabusPdf": "",
+    "contactForm": "2",
+    "taxonomyClasses": [
+      "taxonomy_training-certifications-testing"
+    ],
+    "filters": {
+      "theme": [
+        "Certifications en Testing (ISTQB)"
+      ],
+      "niveau": [
+        "Intermédiaire"
+      ],
+      "format": [
+        "Présentiel (Luxembourg)",
+        "Live Virtual Class"
+      ],
+      "certification": [
+        "Avec certification"
+      ],
+      "language": [
+        "Français",
+        "Anglais"
+      ]
+    },
+    "sessions": [
+      {
+        "start": "2027-06-22",
+        "end": "2027-06-23",
+        "language": "",
+        "format": "Live Virtual Classroom, Onsite",
+        "eventId": ""
+      }
+    ]
+  }
+}
