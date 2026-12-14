@@ -1023,6 +1023,8 @@
   // the filled-in request instead. (FormSubmit was used until 2026-11-05; it stayed down with HTTP
   // 522 for two days.)
   const FORM_RECIPIENT = 'digital@q-leap.eu';
+  // Job applications only (same split as the relay's JOBS_RECIPIENT).
+  const JOBS_RECIPIENT = 'jobs@q-leap.eu';
   const FORM_ENDPOINT = 'https://qleap-forms.qleapdigital.workers.dev/';
   const FORM_TIMEOUT = 15000;
   const FORM_TIMEOUT_WITH_FILE = 60000;
@@ -1263,7 +1265,8 @@
     // The same request as an e-mail written by the visitor's mail app (nothing is lost if the service is down).
     const fallback = (data, reason = t("Le service d'envoi ne répond pas pour le moment.", 'The sending service is not responding right now.')) => {
       const lines = [...data].filter(([name, value]) => !name.startsWith('_') && !(value instanceof File)).map(([name, value]) => `${name} : ${value}`);
-      const href = `mailto:${FORM_RECIPIENT}?subject=${encodeURIComponent(data.get('_subject') || 'Q-Leap')}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const recipient = data.get('_autoreply') === 'job' ? JOBS_RECIPIENT : FORM_RECIPIENT;
+      const href = `mailto:${recipient}?subject=${encodeURIComponent(data.get('_subject') || 'Q-Leap')}&body=${encodeURIComponent(lines.join('\n'))}`;
       return `<p>${reason} `
         + `<a href="${href}">${t('Envoyez votre demande par e-mail', 'Send your request by e-mail')}</a> `
         + `${t('(le message est déjà rempli).', '(the message is already filled in).')}</p>`;

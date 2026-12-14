@@ -2,7 +2,8 @@
 
 The site is static (GitHub Pages) and cannot send e-mail. Its forms (contact, training
 registrations, job applications with a CV) post to this small Worker, which turns each request into
-one e-mail to `digital@q-leap.eu` through Brevo's transactional API. Nothing is stored.
+one e-mail through Brevo's transactional API: job applications to `jobs@q-leap.eu`
+(`JOBS_RECIPIENT`), everything else (contact, trainings) to `digital@q-leap.eu` (`RECIPIENT`). Nothing is stored.
 
 - `worker.js`: the relay. `POST /` sends, `GET /health` checks that Brevo accepts the key.
 - `wrangler.toml`: name, recipient, sender, allowed origins.

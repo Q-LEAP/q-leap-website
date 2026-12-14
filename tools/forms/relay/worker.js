@@ -16,8 +16,9 @@
 // GET  /health    {"ok": true} when Brevo accepts the API key and sees the sender's domain as
 //                 authenticated (used by tools/verify/forms_monitor.py).
 //
-// Settings (wrangler.toml [vars] and secrets): BREVO_API_KEY (secret), RECIPIENT, SENDER_EMAIL,
-// SENDER_NAME, ALLOWED_ORIGINS (comma-separated). Swapping Brevo for another provider means
+// Settings (wrangler.toml [vars] and secrets): BREVO_API_KEY (secret), RECIPIENT, JOBS_RECIPIENT
+// (job applications only, _autoreply=job; RECIPIENT when unset), SENDER_EMAIL, SENDER_NAME,
+// ALLOWED_ORIGINS (comma-separated). Swapping Brevo for another provider means
 // rewriting sendMail() only.
 
 // Brevo refuses attachments over 4 MB and any extension outside its list: such files are turned
@@ -118,9 +119,11 @@ export default {
     if (!fields.length) return json({ ok: false, error: 'Empty form' }, 400, cors);
 
     const visitor = validEmail(instructions._replyto) ? instructions._replyto : null;
+    // Job applications go to the recruiting mailbox; every other form (contact, trainings) to RECIPIENT.
+    const team = instructions._autoreply === 'job' && env.JOBS_RECIPIENT ? env.JOBS_RECIPIENT : env.RECIPIENT;
     try {
       await sendMail(env, {
-        to: env.RECIPIENT,
+        to: team,
         subject: (instructions._subject || 'Formulaire du site').replace(/[\r\n]+/g, ' '),
         replyTo: visitor,
         html: renderHtml(fields, files),
@@ -133,7 +136,7 @@ export default {
     const reply = visitor && env.AUTOREPLY !== 'off' && autoreply(instructions);
     if (reply) {
       try {
-        await sendMail(env, { to: visitor, subject: reply.subject, replyTo: env.RECIPIENT, html: reply.html, attachments: [] });
+        await sendMail(env, { to: visitor, subject: reply.subject, replyTo: team, html: reply.html, attachments: [] });
       } catch (error) {
         console.error('Brevo autoreply failed:', error.message);
       }
@@ -144,7 +147,7 @@ export default {
 
 async function sendMail(env, { to, subject, replyTo, html, attachments }) {
   const body = {
-    sender: { email: env.SENDER_EMAIL, name: to === env.RECIPIENT ? env.SENDER_NAME || 'Site q-leap.eu' : 'Q-Leap' },
+    sender: { email: env.SENDER_EMAIL, name: [env.RECIPIENT, env.JOBS_RECIPIENT].includes(to) ? env.SENDER_NAME || 'Site q-leap.eu' : 'Q-Leap' },
     to: [{ email: to }],
     subject,
     htmlContent: html,

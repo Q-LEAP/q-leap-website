@@ -6,6 +6,7 @@ import worker from './worker.js';
 const env = {
   BREVO_API_KEY: 'test-key',
   RECIPIENT: 'digital@q-leap.eu',
+  JOBS_RECIPIENT: 'jobs@q-leap.eu',
   SENDER_EMAIL: 'bot@q-leap.eu',
   SENDER_NAME: 'Site q-leap.eu',
   ALLOWED_ORIGINS: 'https://q-leap.eu,https://q-leap.github.io',
@@ -120,6 +121,19 @@ test('autoreply: team mail first, then the visitor gets a French acknowledgement
   assert.match(reply.htmlContent, /ISTQB® Foundation &lt;b&gt;Level&lt;\/b&gt;/, 'topic is escaped');
   assert.doesNotMatch(reply.htmlContent, /Bonjour &lt;script|<script/, 'no visitor text in the acknowledgement');
   assert.equal(reply.attachment, undefined);
+});
+
+test('job applications go to jobs@, and answering the acknowledgement reaches jobs@ too', async () => {
+  sent = [];
+  const response = await post(withReply('job', 'fr', 'Test Manager (M/F)'));
+  assert.deepEqual(await response.json(), { ok: true });
+  const [team, reply] = sent;
+  assert.deepEqual(team.to, [{ email: 'jobs@q-leap.eu' }]);
+  assert.equal(team.sender.name, 'Site q-leap.eu');
+  assert.deepEqual(reply.replyTo, { email: 'jobs@q-leap.eu' });
+  sent = [];
+  await post(withReply('contact', 'fr'));
+  assert.deepEqual(sent[0].to, [{ email: 'digital@q-leap.eu' }], 'contact requests stay on RECIPIENT');
 });
 
 test('autoreply in English, and English when the language is unknown', async () => {
