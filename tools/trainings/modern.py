@@ -16,6 +16,10 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import h1_styles  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TODAY = datetime.date.today().isoformat()
@@ -49,7 +53,7 @@ TEXT = {
         "cat_lead": "{n} formations en test logiciel, IA et analyse métier, de la première certification ISTQB au niveau avancé.",
         "view": "Affichage", "tab_cards": "Formations", "tab_agenda": "Calendrier",
         "cal_help": "Chaque barre est une session complète, du premier au dernier jour. Cliquez dessus pour vous inscrire : le formulaire s'ouvre avec la date déjà choisie.",
-        "register_short": "S'inscrire", "cal_title": "Calendrier des sessions", "dates": "Les dates", "team": "Session pour mon équipe",
+        "register_short": "S'inscrire", "seo_title": "Formations ISTQB et tests logiciels au Luxembourg - Q-Leap", "cal_title": "Calendrier des sessions", "dates": "Les dates", "team": "Session pour mon équipe",
         "prev_month": "Mois précédent", "next_month": "Mois suivant",
         "hybrid": "Hybride : présentiel + e-learning", "onsite_or_live": "Présentiel ou classe virtuelle",
         "faq_price_q": "Combien coûte la formation ?", "faq_price_a": "{price} HTVA par participant{exam}. Pour un groupe ou une session en entreprise, contactez-nous pour un devis.",
@@ -91,7 +95,7 @@ TEXT = {
         "cat_lead": "{n} courses in software testing, AI and business analysis, from your first ISTQB certification to Advanced Level.",
         "view": "View", "tab_cards": "Courses", "tab_agenda": "Calendar",
         "cal_help": "Each bar is a full session, from the first to the last day. Click it to register: the form opens with the date already selected.",
-        "register_short": "Register", "cal_title": "Session calendar", "dates": "Dates", "team": "Session for my team",
+        "register_short": "Register", "seo_title": "ISTQB and software testing training in Luxembourg - Q-Leap", "cal_title": "Session calendar", "dates": "Dates", "team": "Session for my team",
         "prev_month": "Previous month", "next_month": "Next month",
         "hybrid": "Hybrid: classroom + e-learning", "onsite_or_live": "Classroom or virtual class",
         "faq_price_q": "How much does the course cost?", "faq_price_a": "{price} excl. VAT per participant{exam}. For a group or an in-company session, contact us for a quote.",
@@ -484,9 +488,36 @@ def with_assets(page, depth):
     up = "../" * depth
     if "assets/css/formations.css" not in page:
         page = page.replace("</head>", f'<link rel="stylesheet" id="formations-css" href="{up}assets/css/formations.css">\n</head>', 1)
+    if "assets/css/formations-h1.css" not in page:
+        page = page.replace("</head>", f'<link rel="stylesheet" id="formations-h1-css" href="{up}assets/css/formations-h1.css">\n</head>', 1)
     if "assets/js/formations.js" not in page:
         page = page.replace("</body>", f'<script src="{up}assets/js/formations.js" defer></script>\n</body>', 1)
     return page
+
+
+
+def one_h1(page):
+    """The page title stays the only h1: the theme's footer blocks (« Un projet de formation… »,
+    « Nous testons, nous re-testons ») become h2, with their classes, so they look the same."""
+    first = page.find("<h1")
+    if first < 0:
+        return page
+    head, rest = page[:first + 3], page[first + 3:]
+    rest = re.sub(r"<h1(\s[^>]*)?>(.*?)</h1>", lambda m: f"<h2{m.group(1) or ''} data-formations-h>{m.group(2)}</h2>", rest, flags=re.S)
+    return head + rest
+
+
+def catalogue_seo(page, trainings):
+    """Clearer title for the catalogue, and the list of its courses for search engines (not displayed)."""
+    page = re.sub(r"<title>[^<]*</title>", f"<title>{e(L['seo_title'])}</title>", page, count=1)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + e(L["seo_title"]) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', lambda m: m.group(1) + e(L["seo_title"]) + m.group(2), page, count=1)
+    page = page.replace('"name":"Training - Q-Leap"', '"name":' + json.dumps(L["seo_title"], ensure_ascii=False))
+    items = {"@context": "https://schema.org", "@type": "ItemList", "name": L["cat_title"], "numberOfItems": len(trainings),
+             "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}{prefix()}trainings/{t['slug']}/", "name": t["short"]}
+                                 for i, t in enumerate(trainings, 1)]}
+    page = re.sub(r'<script type="application/ld\+json" data-formations-list>.*?</script>\n?', "", page, flags=re.S)
+    return page.replace("</head>", f'<script type="application/ld+json" data-formations-list>{json.dumps(items, ensure_ascii=False)}</script>\n</head>', 1)
 
 
 def update_catalogue(trainings):
@@ -500,7 +531,7 @@ def update_catalogue(trainings):
         heading = "Training catalog" if LANG == "en" else "Catalogue de formations"
         first = next(i for i, s in enumerate(starts) if heading in page[s:starts[i + 1]])
         new = page[:starts[first]] + wrap("catalogue", markup) + page[starts[first + 2]:]
-    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, depth))
+    open(path, "w", encoding="utf-8", newline="").write(with_assets(one_h1(catalogue_seo(new, trainings)), depth))
 
 
 def update_fiche(t, trainings):
@@ -520,7 +551,7 @@ def update_fiche(t, trainings):
     new = new.replace("</head>", faq_ld + "\n</head>", 1)
     if 'class="pf-fiche-page' not in new:
         new = re.sub(r'<body class="', '<body class="pf-fiche-page ', new, count=1)
-    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, depth))
+    open(path, "w", encoding="utf-8", newline="").write(with_assets(one_h1(new), depth))
     return True
 
 
@@ -539,6 +570,9 @@ def main():
         update_catalogue(trainings)
         done = sum(update_fiche(t, trainings) for t in trainings)
         print(f"Formations {LANG} : catalogue + {done} fiches ({sum(1 for t in trainings if t['content'])} avec programme détaillé)")
+    # Footer headings demoted to h2 (one_h1) keep the theme's h1 look.
+    fiche = next(t for t in load_trainings() if os.path.exists(os.path.join(ROOT, f"{prefix()}trainings/{t['slug']}/index.html")))
+    h1_styles.build(ROOT, ["training/index.html", "en/training/index.html", f"{prefix()}trainings/{fiche['slug']}/index.html"])
 
 
 if __name__ == "__main__":
