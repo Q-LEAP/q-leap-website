@@ -516,8 +516,12 @@ def catalogue_seo(page, trainings):
     items = {"@context": "https://schema.org", "@type": "ItemList", "name": L["cat_title"], "numberOfItems": len(trainings),
              "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}{prefix()}trainings/{t['slug']}/", "name": t["short"]}
                                  for i, t in enumerate(trainings, 1)]}
-    page = re.sub(r'<script type="application/ld\+json" data-formations-list>.*?</script>\n?', "", page, flags=re.S)
-    return page.replace("</head>", f'<script type="application/ld+json" data-formations-list>{json.dumps(items, ensure_ascii=False)}</script>\n</head>', 1)
+    tag = f'<script type="application/ld+json" data-formations-list>{json.dumps(items, ensure_ascii=False)}</script>'
+    # Replaced in place, so that a rebuild leaves the page unchanged.
+    found = re.search(r'<script type="application/ld\+json" data-formations-list>.*?</script>', page, flags=re.S)
+    if found:
+        return page[:found.start()] + tag + page[found.end():]
+    return page.replace("</head>", tag + "\n</head>", 1)
 
 
 def update_catalogue(trainings):

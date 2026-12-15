@@ -11,3 +11,5 @@ tools/verify/shots/
 tools/verify/*-report.json
 tools/verify/audit.json
 tools/verify/package-lock.json
+__pycache__/
+*.pyc
