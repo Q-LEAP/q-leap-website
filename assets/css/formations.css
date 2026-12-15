@@ -24,6 +24,8 @@
 
 .pf { font-family: var(--pf-body); color: var(--pf-text); font-size: 17px; line-height: 1.6; font-weight: 400; }
 .pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+/* Filters hide cards, sessions and months with the hidden attribute: it must win over display: flex/grid. */
+.pf [hidden] { display: none !important; }
 .pf h2, .pf h3, .pf h4 { font-family: var(--pf-head); color: var(--pf-ink); font-weight: 500; margin: 0; letter-spacing: -.01em; }
 .pf p { margin: 0; }
 .pf a { color: inherit; }
@@ -289,7 +291,8 @@
 .pf-cal-bar.is-long { justify-self: start; margin-right: 4px; background: #fff !important; color: var(--pf-ink) !important; box-shadow: inset 0 0 0 2px currentColor; }
 .pf-cal-bar.is-long.pf-c-istqb { color: #0063DC !important; }
 .pf-cal-bar:hover, .pf-cal-bar.is-hot { filter: brightness(.85); box-shadow: 0 2px 8px rgba(34, 39, 51, .25); }
-.pf-cal-item.is-hot { border-color: var(--pf-blue); background: var(--pf-blue-tint); }
+.pf-cal-item.is-hot, .pf-cal-item.is-picked { border-color: var(--pf-blue); background: var(--pf-blue-tint); }
+.pf-cal-bar.is-picked { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pf-ink); }
 .pf-c-istqb { background: #0063DC; } .pf-c-ia { background: #6A3FC1; } .pf-c-auto { background: #0E7A4F; } .pf-c-ba { background: #B4530A; } .pf-c-process { background: #222733; }
 .pf-cal-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .pf-cal-item { display: flex; flex-direction: column; gap: 2px; padding: 16px; border: 1px solid var(--pf-line); border-radius: 12px; transition: border-color .2s, background .2s; }
@@ -327,3 +330,20 @@
 .pf-up-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
 .pf-up-head h3 { margin: 0 !important; }
 .pf-up-all { font: 600 14px/1.2 var(--pf-body); white-space: nowrap; }
+
+/* ---------- Registration popup (the site's form #form-ninja, moved into a dialog by formations.js) ---------- */
+html.pf-modal-open, html.pf-modal-open body { overflow: hidden; }
+.pf-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(34, 39, 51, .6); }
+.pf-modal[hidden] { display: none; }
+.pf-modal-box { position: relative; width: min(640px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; padding: 32px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+.pf-modal-box #form-ninja { margin: 0; padding: 0; background: none; }
+.pf-modal-box #form-ninja .content_container { width: auto; max-width: none; margin: 0; padding: 0; }
+.pf-modal-box .nf-form-title h3 { margin: 0 40px 16px 0; font-size: 24px; }
+.pf .pf-modal-close, .pf-modal-close { position: absolute; top: 14px; right: 14px; width: 40px !important; height: 40px; padding: 0 !important; border: 1px solid #E3E6EC !important; border-radius: 50% !important; background: #fff !important; color: #222733 !important; font: 400 24px/1 sofia-pro, "Helvetica Neue", Arial, sans-serif !important; cursor: pointer; }
+.pf-modal-close:hover { border-color: #222733 !important; }
+.pf-modal .pf-form-session { margin: 0 40px 18px 0; }
+.pf-modal .pf-form-session[hidden] { display: none; }
+@media (max-width: 767px) {
+  .pf-modal { padding: 0; align-items: stretch; }
+  .pf-modal-box { width: 100%; max-height: none; height: 100%; border-radius: 0; padding: 24px 20px; }
+}

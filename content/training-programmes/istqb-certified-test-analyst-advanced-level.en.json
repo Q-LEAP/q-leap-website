@@ -1,0 +1,88 @@
+{
+  "id": "istqb-certified-test-analyst-advanced-level",
+  "pdfLanguage": "fr",
+  "tagline": "Analyse a system and carry out, using tools, the tasks defined in the test strategy.",
+  "intro": "The complexity of application acceptance stems from the diversity of the systems and business domains they apply to. After this course, learners will be able to analyse a system and carry out the tasks defined in the test strategy using tools. This course also prepares for the ISTQB Test Analyst certification.",
+  "duration": "4 days",
+  "objectivesLead": "The course includes practical exercises to illustrate the topics covered and gives participants the opportunity to learn how to:",
+  "objectives": [
+    "Prioritise test activities based on risk analysis.",
+    "Select the appropriate test technique to obtain relevant results.",
+    "Write a test validation document.",
+    "Understand how to prepare and carry out the appropriate activities, and report on their progress.",
+    "Implement the necessary tools and techniques.",
+    "Prepare for and take the ISTQB Advanced Level Test Analyst certification exam."
+  ],
+  "prerequisites": "The ISTQB Certified Tester Foundation Level certification is required to take the exam. Some practical experience working on projects as a testing specialist.",
+  "audience": "This course is aimed at all software testing professionals, whether testers, test analysts, test engineers, test consultants, test managers or user acceptance testers, who want to specialise in functional testing.",
+  "modules": [
+    {
+      "title": "Test process",
+      "day": null,
+      "points": [
+        "Test analysis. Test design. Test implementation/execution.",
+        "Evaluating exit criteria and reporting.",
+        "Risk management for functional testing."
+      ]
+    },
+    {
+      "title": "Test management: the Test Analyst's responsibilities",
+      "day": null,
+      "points": [
+        "Monitoring test progress.",
+        "Risk identification, assessment and mitigation."
+      ]
+    },
+    {
+      "title": "Test techniques",
+      "day": null,
+      "points": [
+        "Specification-based techniques.",
+        "Defect-based techniques.",
+        "Experience-based techniques."
+      ]
+    },
+    {
+      "title": "Testing software quality characteristics",
+      "day": null,
+      "points": [
+        "Quality characteristics for domain testing.",
+        "Quality characteristics for technical testing."
+      ]
+    },
+    {
+      "title": "Reviews",
+      "day": null,
+      "points": [
+        "Using a review checklist to verify code and architecture from a tester's perspective.",
+        "Using a review checklist to verify requirements and use cases from a tester's perspective."
+      ]
+    },
+    {
+      "title": "Defect management",
+      "day": null,
+      "points": [
+        "Analysis, classification and description of functional and non-functional defects.",
+        "Effective incident reports."
+      ]
+    },
+    {
+      "title": "Test tools and automation",
+      "day": null,
+      "points": [
+        "Test tool concepts.",
+        "Test tool categories.",
+        "Matrix of tools by category across the different test levels and test types."
+      ]
+    }
+  ],
+  "practice": "Practical work is carried out for every chapter. Continuous exam revision is built in throughout the course.",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we organise with a partner, are specialists in the subjects covered. They are vetted by our in-house teams for both their subject-matter knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these topics in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

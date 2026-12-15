@@ -4,6 +4,44 @@
 (function () {
   "use strict";
 
+  // Page language: the English pages (en/…) get the English words, everything else stays French.
+  const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  const T = EN ? {
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    count: (n) => `<b>${n}</b> course${n > 1 ? "s" : ""}`,
+    collapseAll: "Collapse all", expandAll: "Expand all",
+    icsWhen: (when, format) => `Session of ${when}${format ? ` (${format})` : ""}.`,
+    icsLong: (end) => `Session spread until ${end}: only the first day is noted here.`,
+    icsConfirm: "Seat to be confirmed: write to training@q-leap.eu to register.",
+    icsProgramme: (url) => `Programme: ${url}`,
+    icsSummary: (title) => `To be confirmed: ${title} (Q-Leap training)`,
+addCalendar: "Add to my calendar",
+    askLabel: (prefix, when, duration) => `${prefix}session of ${when}, ${duration}: register`,
+    addLabel: (when) => `Add the session of ${when} to my calendar (.ics file)`,
+    longSingle: (end) => `Start · until ${end}`, longMulti: (title) => `${title} · start`,
+    continued: "↳ session continued", more: "continued →", none: "No session this month.",
+    barTitle: "register for this session", chosen: (when) => `Chosen session: ${when}`,
+    register: "Register", formTitle: "Registration form", close: "Close",
+  } : {
+    months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    monthsShort: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    count: (n) => `<b>${n}</b> formation${n > 1 ? "s" : ""}`,
+    collapseAll: "Tout replier", expandAll: "Tout déplier",
+    icsWhen: (when, format) => `Session du ${when}${format ? ` (${format})` : ""}.`,
+    icsLong: (end) => `Session étalée jusqu'au ${end} : seul le premier jour est noté ici.`,
+    icsConfirm: "Place à confirmer : écrivez à training@q-leap.eu pour vous inscrire.",
+    icsProgramme: (url) => `Programme : ${url}`,
+    icsSummary: (title) => `À confirmer : ${title} (formation Q-Leap)`,
+addCalendar: "Ajouter à mon agenda",
+    askLabel: (prefix, when, duration) => `${prefix}session du ${when}, ${duration} : s'inscrire`,
+    addLabel: (when) => `Ajouter la session du ${when} à mon agenda (fichier .ics)`,
+    longSingle: (end) => `Début · jusqu'au ${end}`, longMulti: (title) => `${title} · début`,
+    continued: "↳ suite de la session", more: "suite →", none: "Pas de session ce mois-ci.",
+    barTitle: "s'inscrire à cette session", chosen: (when) => `Session choisie : ${when}`,
+    register: "S'inscrire", formTitle: "Formulaire d'inscription", close: "Fermer",
+  };
+
   const normalise = (text) => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
   function initCatalogue(root) {
@@ -56,7 +94,7 @@
       const visibleIds = new Set(items.filter((item) => !item.hidden).map((item) => item.dataset.item));
       sessions.forEach((session) => { session.hidden = !visibleIds.has(session.dataset.session); });
       months.forEach((month) => { month.hidden = !month.querySelector("[data-session]:not([hidden])"); });
-      if (count) count.innerHTML = `<b>${shown}</b> formation${shown > 1 ? "s" : ""}`;
+      if (count) count.innerHTML = T.count(shown);
       if (empty) empty.hidden = shown > 0;
       domainButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.domainButton === state.domain)));
       const active = (state.level ? 1 : 0) + (state.cert ? 1 : 0) + (state.dated ? 1 : 0);
@@ -109,51 +147,100 @@
     const group = root.querySelector("[data-acc]");
     if (!toggle || !group) return;
     const all = [...group.querySelectorAll("details")];
-    const label = () => { toggle.textContent = all.every((item) => item.open) ? "Tout replier" : "Tout déplier"; };
+    const label = () => { toggle.textContent = all.every((item) => item.open) ? T.collapseAll : T.expandAll; };
     toggle.addEventListener("click", () => { const open = !all.every((item) => item.open); all.forEach((item) => { item.open = open; }); label(); });
     all.forEach((item) => item.addEventListener("toggle", label));
     label();
   }
 
-  function initBooking(root) {
-    const mailButton = root.querySelector("[data-mail-session]");
-    const agendaButton = root.querySelector("[data-ics-session]");
-    if (agendaButton) {
-      agendaButton.hidden = false;
-      agendaButton.addEventListener("click", () => {
-        const chosen = root.querySelector("[name=pf-session]:checked");
-        if (!chosen) return;
-        const { title, page } = agendaButton.dataset;
-        downloadIcs({ id: page.split("/").filter(Boolean).pop(), title, page, start: chosen.value, end: chosen.dataset.end, when: chosen.dataset.when, format: chosen.dataset.format });
-      });
-    }
-    root.querySelectorAll("[name=pf-session]").forEach((radio) => radio.addEventListener("change", () => {
-      if (mailButton && radio.checked) mailButton.href = radio.dataset.mail;
-    }));
-    // The site's registration form stays under the page, hidden: the button opens it with the chosen session.
-    root.querySelectorAll("[data-register]").forEach((button) => button.addEventListener("click", (event) => {
-      const form = document.getElementById("form-ninja");
-      if (!form) return;
-      event.preventDefault();
-      const chosen = root.querySelector("[name=pf-session]:checked");
-      let note = form.querySelector(".pf-form-session");
-      if (chosen) {
-        if (!note) { note = document.createElement("p"); note.className = "pf-form-session"; form.querySelector(".content_container, .nf-form-cont")?.prepend(note); }
-        if (note) note.textContent = `Session choisie : ${chosen.dataset.when}`;
-      }
+  // Registration popup: the site's own form (#form-ninja, sent by main.js initForms) shown in a dialog,
+  // with the chosen session written in its hidden fields (session id, date, training), like the
+  // old « S'inscrire » buttons did. No mail app is opened.
+  let modal = null;
+  let lastFocus = null;
+  function closeRegistration() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove("pf-modal-open");
+    if (lastFocus) lastFocus.focus();
+  }
+  function openRegistration(session) {
+    const form = document.getElementById("form-ninja");
+    if (!form) return false;
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.className = "pf-modal";
+      modal.hidden = true;
+      const box = document.createElement("div");
+      box.className = "pf-modal-box";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", T.formTitle);
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "pf-modal-close";
+      close.setAttribute("aria-label", T.close);
+      close.textContent = "×";
+      close.addEventListener("click", closeRegistration);
+      box.append(close, form);
+      modal.append(box);
+      document.body.append(modal);
       form.style.display = "block";
-      form.scrollIntoView({ behavior: "smooth", block: "start" });
+      modal.addEventListener("click", (event) => { if (event.target === modal) closeRegistration(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeRegistration(); });
+    }
+    const values = { 16: session ? session.eventId || "" : "", 76: session ? session.when : "", 19: session ? session.title : "" };
+    form.querySelectorAll("input[type=hidden]").forEach((input) => {
+      const id = (input.name.match(/^nf-field-(\d+)/) || [])[1];
+      if (id in values) { input.value = values[id]; input.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+    let note = form.querySelector(".pf-form-session");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "pf-form-session";
+      (form.querySelector(".nf-form-wrap") || form).before(note);
+    }
+    note.hidden = !session;
+    note.textContent = session ? T.chosen(session.when) : "";
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add("pf-modal-open");
+    const first = form.querySelector("input:not([type=hidden]):not([type=submit]):not(.nf-field-hp)");
+    if (first) first.focus({ preventScroll: true });
+    return true;
+  }
+
+  // Calendar → booking box: the same session is ticked on the right.
+  function tick(session) {
+    const radio = document.querySelector(`[name=pf-session][value="${session.start}"]`);
+    if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+
+  function initBooking(root) {
+    // Booking box → calendar: ticking a session shows it in the calendar.
+    const calendar = root.querySelector("[data-calendar]");
+    root.querySelectorAll("[name=pf-session]").forEach((radio) => radio.addEventListener("change", (event) => {
+      if (calendar && radio.checked) calendar.dispatchEvent(new CustomEvent("pf:pick", { detail: { start: radio.value, scroll: event.isTrusted } }));
+    }));
+    const first = root.querySelector("[name=pf-session]:checked");
+    if (calendar && first) calendar.dispatchEvent(new CustomEvent("pf:pick", { detail: { start: first.value, scroll: false } }));
+    // « Je m'inscris »: the session ticked in the box (none when no date is planned yet).
+    root.querySelectorAll("[data-register]").forEach((button) => button.addEventListener("click", (event) => {
+      const chosen = root.querySelector("[name=pf-session]:checked");
+      const session = chosen ? { when: chosen.dataset.when, eventId: chosen.dataset.event, title: button.dataset.title } : null;
+      if (openRegistration(session)) event.preventDefault();
     }));
   }
 
+
   // Calendar (training pages): a month grid where each session is ONE continuous bar,
   // from its first to its last day (cut only at the end of a week row or of the month, with « suite »).
-  // A session is what people book, not a day: one bar, one label, one e-mail per session.
+  // A session is what people book, not a day: one bar, one label, one registration per session.
   // Sessions spread over more than a week (hybrid) get a single start marker: the data only has start
   // and end, the days in between are unknown, so nothing is drawn there.
   // Past sessions are dropped here, at load, so a static page never offers a session that is over.
-  const MONTH_NAMES = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-  const MONTH_SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  const MONTH_NAMES = T.months;
+  const MONTH_SHORT = T.monthsShort;
   const pad = (number) => String(number).padStart(2, "0");
   const isoDay = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   const todayIso = isoDay(new Date());
@@ -194,10 +281,10 @@
     lastDay.setDate(lastDay.getDate() + 1);
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const description = [
-      `Session du ${session.when}${session.format ? ` (${session.format})` : ""}.`,
-      long ? `Session étalée jusqu'au ${session.when.split("–").pop().trim()} : seul le premier jour est noté ici.` : "",
-      "Place à confirmer : écrivez à training@q-leap.eu pour vous inscrire.",
-      session.page ? `Programme : ${session.page}` : "",
+      T.icsWhen(session.when, session.format),
+      long ? T.icsLong(session.when.split("–").pop().trim()) : "",
+      T.icsConfirm,
+      session.page ? T.icsProgramme(session.page) : "",
     ].filter(Boolean).join("\n");
     const lines = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Q-Leap//Formations//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
@@ -206,7 +293,7 @@
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${icsDate(session.start)}`,
       `DTEND;VALUE=DATE:${isoDay(lastDay).replace(/-/g, "")}`,
-      `SUMMARY:${icsText(`À confirmer : ${session.title} (formation Q-Leap)`)}`,
+      `SUMMARY:${icsText(T.icsSummary(session.title))}`,
       `DESCRIPTION:${icsText(description)}`,
       session.page ? `URL:${session.page}` : "",
       "TRANSP:TRANSPARENT",
@@ -262,12 +349,13 @@
       if (!single) item.append(element("span", "", session.title));
       item.append(element("small", "", session.format));
       const actions = element("div", "pf-cal-actions");
-      const mail = element("a", "pf-cal-mail", "Demander cette session");
-      mail.href = session.mail;
-      mail.setAttribute("aria-label", `${single ? "" : `${session.title}, `}session du ${session.when}, ${session.duration} : demander cette session par e-mail`);
-      const agenda = element("button", "pf-cal-ics", "Ajouter à mon agenda");
+      const mail = element("a", "pf-cal-mail", T.register);
+      mail.href = "#reserver";
+      mail.addEventListener("click", (event) => { tick(session); if (openRegistration(session)) event.preventDefault(); });
+      mail.setAttribute("aria-label", T.askLabel(single ? "" : `${session.title}, `, session.when, session.duration));
+      const agenda = element("button", "pf-cal-ics", T.addCalendar);
       agenda.type = "button";
-      agenda.setAttribute("aria-label", `Ajouter la session du ${session.when} à mon agenda (fichier .ics)`);
+      agenda.setAttribute("aria-label", T.addLabel(session.when));
       agenda.addEventListener("click", () => downloadIcs(session));
       actions.append(mail, agenda);
       item.append(actions);
@@ -275,8 +363,8 @@
     }
 
     function barLabel(session, isStart) {
-      if (session.long) return single ? `Début · jusqu'au ${shortRange(session.end, session.end)}` : `${session.title} · début`;
-      if (!isStart) return single ? "↳ suite de la session" : `↳ ${session.title}`;
+      if (session.long) return single ? T.longSingle(shortRange(session.end, session.end)) : T.longMulti(session.title);
+      if (!isStart) return single ? T.continued : `↳ ${session.title}`;
       return single ? `${shortRange(session.start, session.end)} · ${session.duration}` : session.title;
     }
 
@@ -305,16 +393,17 @@
           const isStart = from === session.start;
           const isEnd = to === session.drawnEnd;
           const bar = element("a", `pf-cal-bar pf-c-${session.domain}${isStart ? " is-start" : ""}${isEnd ? " is-end" : ""}${session.long ? " is-long" : ""}`);
-          bar.href = session.mail;
+          bar.href = "#reserver";
+          bar.addEventListener("click", (event) => { tick(session); if (openRegistration(session)) event.preventDefault(); });
           bar.dataset.sid = session.key;
-          // The list under the grid carries the accessible link; the bar is the mouse shortcut to the same e-mail.
+          // The list under the grid carries the accessible link; the bar is the mouse shortcut to the same registration.
           bar.setAttribute("aria-hidden", "true");
           bar.tabIndex = -1;
-          bar.title = `${session.title} · ${session.when} · ${session.duration} · demander cette session par e-mail`;
+          bar.title = `${session.title} · ${session.when} · ${session.duration} · ${T.barTitle}`;
           bar.style.gridColumn = `${startColumn + 1} / ${endColumn + 2}`;
           bar.style.gridRow = String(lane + 2);
           bar.append(element("span", "", barLabel(session, isStart)));
-          if (!isEnd && !session.long) bar.append(element("i", "", "suite →"));
+          if (!isEnd && !session.long) bar.append(element("i", "", T.more));
           row.append(bar);
         });
       row.style.setProperty("--lanes", String(Math.max(1, lanes.length)));
@@ -341,11 +430,27 @@
       const weeks = [];
       for (let index = 0; index < cells.length; index += 7) weeks.push(week(cells.slice(index, index + 7), inMonth));
       grid.replaceChildren(...weeks);
-      list.replaceChildren(...(inMonth.length ? inMonth.map(listItem) : [element("li", "pf-cal-none", "Pas de session ce mois-ci.")]));
+      list.replaceChildren(...(inMonth.length ? inMonth.map(listItem) : [element("li", "pf-cal-none", T.none)]));
       const lastMonth = sessions.length ? sessions[sessions.length - 1].start.slice(0, 7) : firstMonth;
       previous.disabled = current <= firstMonth;
       next.disabled = current >= lastMonth;
+      if (picked) calendar.querySelectorAll(`[data-sid="${picked}"]`).forEach((node) => node.classList.add("is-picked"));
     }
+
+    // The session ticked in the booking box (training page): the calendar opens its month and marks it.
+    let picked = null;
+    function pick(start, scroll) {
+      const session = all.find((item) => item.start === start);
+      if (!session) return;
+      picked = session.key;
+      current = session.start.slice(0, 7);
+      render();
+      if (scroll) {
+        const box = calendar.getBoundingClientRect();
+        if (box.top < 0 || box.top > window.innerHeight * 0.6) calendar.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    calendar.addEventListener("pf:pick", (event) => pick(event.detail.start, event.detail.scroll));
 
     // Pointing at a bar or a list entry lights up the whole session, in the grid and in the list.
     function highlight(event) {

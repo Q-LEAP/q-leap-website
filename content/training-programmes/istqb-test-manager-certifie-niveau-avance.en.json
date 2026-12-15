@@ -1,0 +1,94 @@
+{
+  "id": "istqb-test-manager-certifie-niveau-avance",
+  "pdfLanguage": "fr",
+  "tagline": "Deploy a software testing strategy within a project management approach.",
+  "intro": "Participants will acquire the skills needed to develop and implement a software testing strategy in a project management context, covering strategic aspects, organisation of test activities, team management and communication with stakeholders. The course also prepares them for the ISTQB Advanced Level Test Manager certification.",
+  "duration": "5 days",
+  "objectivesLead": "The course includes practical exercises to illustrate the topics covered and gives participants the opportunity to learn how to:",
+  "objectives": [
+    "Translate the strategy into a test plan and size the project",
+    "Manage a test project team",
+    "Make informed outsourcing decisions",
+    "Understand test maturity models and how to use them",
+    "Know the main tools for implementing testing",
+    "Prepare for and take the ISTQB Advanced Level Test Manager certification exam"
+  ],
+  "prerequisites": "The ISTQB Certified Tester Foundation Level certification is required to take the exam. At least 12 months of practical experience in test management.",
+  "audience": "Software testing professionals (project delivery, project ownership, experienced test practitioners) who wish to move into software test project management",
+  "modules": [
+    {
+      "title": "Test Process",
+      "day": null,
+      "points": [
+        "Test planning, monitoring and control",
+        "Test analysis and design",
+        "Test implementation and execution",
+        "Evaluating exit criteria and reporting",
+        "Test closure activities"
+      ]
+    },
+    {
+      "title": "Test Management",
+      "day": null,
+      "points": [
+        "Test management in practice",
+        "Risk-based testing",
+        "Test documentation: strategy, test plan, project risks, test estimation, defining and using test metrics, other work products",
+        "Value of testing"
+      ]
+    },
+    {
+      "title": "Reviews",
+      "day": null,
+      "points": [
+        "Review management and audits",
+        "Managing reviews. Review metrics",
+        "Managing formal reviews"
+      ]
+    },
+    {
+      "title": "Defect Management",
+      "day": null,
+      "points": [
+        "Defect lifecycle and software development lifecycle",
+        "Defect report",
+        "Assessing process effectiveness using defect reports"
+      ]
+    },
+    {
+      "title": "Improving the Test Process",
+      "day": null,
+      "points": [
+        "Test process improvement",
+        "Improving the test process with TMMi, TPI Next, CTP, STEP"
+      ]
+    },
+    {
+      "title": "Test Tools and Automation",
+      "day": null,
+      "points": [
+        "Introduction.",
+        "Tool selection. Tool lifecycle."
+      ]
+    },
+    {
+      "title": "Skills - Team Composition",
+      "day": null,
+      "points": [
+        "Individual skills.",
+        "Test team dynamics.",
+        "Introducing testing into an organisation.",
+        "Motivation. Communication."
+      ]
+    }
+  ],
+  "practice": "Continuous exam revision is built into the course. The trainer assesses each participant's learning progress throughout the course through multiple-choice quizzes, role plays, practical exercises…",
+  "exam": null,
+  "trainer": "The experts who deliver our courses, or those we organise with a partner, are specialists in the subjects covered. Our internal teams validate them, both for their business knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these subjects in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

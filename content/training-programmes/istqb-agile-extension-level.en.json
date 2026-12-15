@@ -1,0 +1,67 @@
+{
+  "id": "istqb-agile-extension-level",
+  "pdfLanguage": "fr",
+  "tagline": "This course teaches you the essential skills to apply the fundamentals of software testing in an Agile project.",
+  "intro": "This course will help you understand the role of the tester and apply the fundamentals of software testing in an Agile project. Learners will be able to apply the specific techniques and good testing practices used in an Agile project. They will also be able to obtain the \"ISTQB Agile Tester\" certification.",
+  "duration": "2 days",
+  "objectivesLead": "The course includes practical exercises to illustrate the topics covered and gives participants the opportunity to learn how to:",
+  "objectives": [
+    "Know the terminology specific to testing in an Agile environment.",
+    "Understand the role of a tester in an Agile team.",
+    "Master good testing practices in an Agile project.",
+    "Prepare for and take the \"ISTQB Agile Tester\" certification exam"
+  ],
+  "prerequisites": "Participants must already hold the ISTQB Certified Tester Foundation Level certification.",
+  "audience": "This course is ideal for anyone involved in software testing projects, such as: testing professionals, developers or anyone wishing to move into software test project management…",
+  "modules": [
+    {
+      "title": "Software development in an Agile environment",
+      "day": null,
+      "points": [
+        "The fundamentals of Agile software development",
+        "Agile approaches",
+        "The concept of early and frequent feedback"
+      ]
+    },
+    {
+      "title": "Fundamental Agile testing principles, practices and processes",
+      "day": null,
+      "points": [
+        "The differences between testing in traditional and Agile approaches",
+        "Status of testing in Agile projects",
+        "Role and skills of a tester in an Agile team"
+      ]
+    },
+    {
+      "title": "Agile testing methods, techniques and tools",
+      "day": null,
+      "points": [
+        "Test-driven development.",
+        "The test pyramid.",
+        "Testing quadrants, test levels and test types.",
+        "The role of a tester.",
+        "Assessing product quality risks and estimating test effort.",
+        "Techniques in Agile projects.",
+        "Tools in Agile projects."
+      ]
+    },
+    {
+      "title": "Development",
+      "day": null,
+      "points": [
+        "Assessing quality risks and estimating test effort",
+        "Techniques in Agile projects",
+        "Tools in Agile projects"
+      ]
+    }
+  ],
+  "practice": "This course alternates between practical exercises and teaching of fundamental methods and concepts.",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we organise with a partner, are specialists in the subjects covered. They are vetted by our in-house teams for both their subject-matter knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these topics in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

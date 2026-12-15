@@ -1,0 +1,97 @@
+{
+  "id": "ireb-foundation-ingenierie-des-exigences-certification",
+  "pdfLanguage": "fr",
+  "tagline": "Understand the fundamentals of requirements engineering in line with the IREB standard.",
+  "intro": "By the end of this course, participants will master the fundamental principles of requirements engineering in accordance with the standards of the IREB (International Requirements Engineering Board). They will also be prepared to obtain the IREB CPRE Foundation Level certification.",
+  "duration": "3 days",
+  "objectivesLead": "The course includes practical exercises to illustrate the topics covered and gives participants the opportunity to learn how to:",
+  "objectives": [
+    "Master the fundamental concepts of requirements engineering.",
+    "Acquire the main requirements engineering practices.",
+    "Master requirements elicitation and requirements specification techniques.",
+    "Pass the IREB Certified Professional for Requirements Engineering Foundation Level certification."
+  ],
+  "prerequisites": "Basic knowledge of the software lifecycle (information systems, embedded, real-time) and of design. Professional experience in a technical project.",
+  "audience": "This course is aimed at business analysts, IT engineers, IT managers, IT leads, project managers, business owners (MOA), functional experts, etc. who want to rely on a standardised reference framework.",
+  "modules": [
+    {
+      "title": "Introduction and Foundations",
+      "day": null,
+      "points": [
+        "Requirements engineering (RE): definition, symptoms, benefits.",
+        "Requirements engineering activities.",
+        "Role and tasks of a requirements engineer.",
+        "Fundamental principles of requirements engineering"
+      ]
+    },
+    {
+      "title": "Work Products and Documentation Practices",
+      "day": null,
+      "points": [
+        "Work products in requirements engineering, natural language-based and model-based.",
+        "Glossary.",
+        "Requirements documentation structures.",
+        "Prototypes in requirements engineering.",
+        "Quality criteria."
+      ]
+    },
+    {
+      "title": "Practices for Requirements Elaboration",
+      "day": null,
+      "points": [
+        "Sources of requirements.",
+        "Requirements elicitation.",
+        "Negotiation and conflict resolution.",
+        "Requirements validation."
+      ]
+    },
+    {
+      "title": "Process and Working Structure",
+      "day": null,
+      "points": [
+        "Influencing factors.",
+        "Facets of the requirements engineering process.",
+        "Configuring a requirements engineering process."
+      ]
+    },
+    {
+      "title": "Practices for Requirements Management",
+      "day": null,
+      "points": [
+        "What is requirements management",
+        "Lifecycle management.",
+        "Version control.",
+        "Configurations and baselines.",
+        "Attributes and views, traceability.",
+        "Change management and prioritisation."
+      ]
+    },
+    {
+      "title": "Tool Support",
+      "day": null,
+      "points": [
+        "Tools in requirements engineering.",
+        "Introducing tools."
+      ]
+    },
+    {
+      "title": "IREB CPRE Foundation Exam",
+      "day": null,
+      "points": [
+        "Exam tips.",
+        "Mock exam with commented answers.",
+        "Exam set-up by GASQ",
+        "Taking the official IREB® CPRE Foundation Level certification."
+      ]
+    }
+  ],
+  "practice": "The course is delivered as an interactive theoretical presentation, combined with multiple-choice exercises to check understanding as the course progresses. The trainer assesses participants' learning progress using multiple-choice questions, role plays and practical exercises.",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we run with a partner, are specialists in the subjects covered. Our in-house teams validate them on both their business knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold, or have held, positions covering these topics in companies.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

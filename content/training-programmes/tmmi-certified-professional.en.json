@@ -1,0 +1,97 @@
+{
+  "id": "tmmi-certified-professional",
+  "pdfLanguage": "fr",
+  "tagline": "Improve your testing with the TMMi model.",
+  "intro": "This course will help you strengthen your test processes and achieve a fast return on investment. You will learn the structure of the model and the meaning of each of its 5 maturity levels, as well as how to assess and improve a test centre using an internationally recognised model.",
+  "duration": "3 days",
+  "objectivesLead": "By the end of the course, participants will be able to:",
+  "objectives": [
+    "Know the origins of the TMMi model and how it relates to CMMI",
+    "Understand the structure of the model and the meaning of each of its 5 levels",
+    "Define, for TMMi, the process improvement method based on the IDEAL model",
+    "Explain how a formal or informal TMMi assessment is organised and conducted."
+  ],
+  "prerequisites": "Interest in and basic knowledge of software testing and test activities, with a view to improving them.",
+  "audience": "People involved in setting up, managing, monitoring or performing test activities, either at company level or at project level.",
+  "modules": [
+    {
+      "title": "Context of Test Improvement",
+      "day": null,
+      "points": [
+        "History of the TMMi model.",
+        "The need to improve test activities.",
+        "Typical costs and benefits of test process improvement.",
+        "Other improvement models."
+      ]
+    },
+    {
+      "title": "Introduction to the TMMi Model",
+      "day": null,
+      "points": [
+        "Positioning relative to the CMMI model.",
+        "Characteristics of the staged and continuous representations.",
+        "Gelperin and Hetzel.",
+        "Scope of the model",
+        "Correct interpretation of the model."
+      ]
+    },
+    {
+      "title": "Structure of the TMMi Model",
+      "day": null,
+      "points": [
+        "Model components: required, expected and informative.",
+        "Generic goals."
+      ]
+    },
+    {
+      "title": "Specific Goals and Practices by Level",
+      "day": null,
+      "points": [
+        "Exercises on the specific practices of levels 2, 3, 4 and 5."
+      ]
+    },
+    {
+      "title": "Conducting TMMi Assessments",
+      "day": null,
+      "points": [
+        "Becoming an accredited assessor.",
+        "Characteristics of an assessment method: TAMAR.",
+        "Types of assessments.",
+        "Steps for planning and conducting an assessment.",
+        "Rating interview results.",
+        "The report required by the TMMi Foundation: DSR."
+      ]
+    },
+    {
+      "title": "Implementing TMMi with IDEAL",
+      "day": null,
+      "points": [
+        "The phases of the IDEAL model.",
+        "Critical success factors to understand.",
+        "Risks of failure in a TMMi initiative."
+      ]
+    },
+    {
+      "title": "Lessons Learned",
+      "day": null,
+      "points": [
+        "Informal use of TMMi to assess the test maturity of a software vendor",
+        "TMMi Level 3 certification of a maintenance (TRA) centre."
+      ]
+    },
+    {
+      "title": "Exam / Certification",
+      "day": null,
+      "points": []
+    }
+  ],
+  "practice": "This course includes exercises and practical work designed to maximise understanding of the key concepts. Exam preparation exercises (multiple-choice) and hands-on workshops are included throughout the course.",
+  "exam": null,
+  "trainer": "The experts who deliver our courses, or those we organise with a partner, are specialists in the subjects covered. Our internal teams validate them, both for their business knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these subjects in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

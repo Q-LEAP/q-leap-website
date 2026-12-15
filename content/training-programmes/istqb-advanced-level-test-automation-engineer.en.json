@@ -1,0 +1,91 @@
+{
+  "id": "istqb-advanced-level-test-automation-engineer",
+  "pdfLanguage": "fr",
+  "tagline": "Implement test automation on any type of project.",
+  "intro": "This course teaches you how to master test automation on any type of project. You will learn the main responsibilities involved in designing, developing and maintaining test automation solutions. It also prepares you for the ISTQB Test Automation Engineer certification.",
+  "duration": "3 days",
+  "objectivesLead": "The course enables participants to:",
+  "objectives": [
+    "Understand the potential benefits of automation.",
+    "Identify which tests to automate.",
+    "Identify and select the right tools for the context.",
+    "Set up a test automation strategy",
+    "Prepare for and take the ISTQB Advanced Level \"Test Automation Engineer\" certification exam."
+  ],
+  "prerequisites": "ISTQB Foundation Level certification is required to take the exam.",
+  "audience": "This course is ideal for testers, test analysts, test engineers, test managers, software developers and software testing professionals (project management, consultants, developers, test practitioners) who want to build their expertise in test automation.",
+  "modules": [
+    {
+      "title": "Introduction to Test Automation",
+      "day": null,
+      "points": [
+        "Objectives and benefits of test automation",
+        "Risks of automation",
+        "Success factors for a test automation project"
+      ]
+    },
+    {
+      "title": "Preparing for Test Automation",
+      "day": null,
+      "points": [
+        "Test automation requirements for the SUT (System Under Test) and its context",
+        "Selecting the right approach and tools",
+        "Design for testability and automation."
+      ]
+    },
+    {
+      "title": "Generic Test Automation Architecture",
+      "day": null,
+      "points": [
+        "Introduction to the generic architecture",
+        "Architecture design",
+        "Developing the test automation solution."
+      ]
+    },
+    {
+      "title": "Deployment Risks and Contingencies",
+      "day": null,
+      "points": [
+        "Selecting the test automation approach and managing deployment.",
+        "Risk assessment and mitigation strategies.",
+        "Maintainability and maintenance of the solution."
+      ]
+    },
+    {
+      "title": "Test Automation Reporting and Metrics",
+      "day": null,
+      "points": [
+        "Selecting metrics for a test automation solution",
+        "Implementing measurement",
+        "Logging of the test automation solution and the SUT",
+        "Test automation reporting."
+      ]
+    },
+    {
+      "title": "Transitioning from Manual to Automated Testing",
+      "day": null,
+      "points": [
+        "Defining automation criteria",
+        "Managing regression testing",
+        "Managing testing of new features."
+      ]
+    },
+    {
+      "title": "Verifying Automated Tests and Continuous Improvement",
+      "day": null,
+      "points": [
+        "Verifying test components and test scripts",
+        "Verifying automated test scripts."
+      ]
+    }
+  ],
+  "practice": "This course includes exercises and practical work designed to help participants absorb the key concepts. The trainer assesses each participant's learning progress throughout the course through multiple-choice quizzes, role plays, practical exercises…",
+  "exam": null,
+  "trainer": "The experts who deliver our courses, or those we organise with a partner, are specialists in the subjects covered. Our internal teams validate them, both for their business knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these subjects in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

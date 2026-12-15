@@ -1,0 +1,88 @@
+{
+  "id": "istqb-certified-tester-foundation-level",
+  "pdfLanguage": "fr",
+  "tagline": "This course will give you the fundamentals of software testing and prepare you to obtain the certification.",
+  "intro": "Learners will gain the ability to design and manage software tests, demonstrating a thorough understanding of testing methods and the various test types throughout the software development lifecycle. This course will also prepare them for the \"ISTQB Foundation\" certification.",
+  "duration": "3 days",
+  "objectivesLead": "During this course, you will:",
+  "objectives": [
+    "Learn the vocabulary of the norms and standards related to testing (ISO and IEEE)",
+    "Understand and implement the activities of a test process.",
+    "Understand the different test levels and test types.",
+    "Use and apply test design techniques.",
+    "Know and promote the qualities and added value of the tester's profession",
+    "Take the ISTQB Foundation Level certification."
+  ],
+  "prerequisites": "No prerequisites are required. Basic knowledge of the software lifecycle (information systems, embedded systems, real-time systems) is an advantage.",
+  "audience": "The Foundation Level is aimed at all professionals involved in software testing, whether on the business/client side, the delivery side, services and operations, or end users, who want to rely on a standard, recognised frame of reference.",
+  "modules": [
+    {
+      "title": "Fundamentals of testing",
+      "day": null,
+      "points": [
+        "What is testing?",
+        "Why is testing necessary?",
+        "7 testing principles",
+        "Test process",
+        "The psychology of testing"
+      ]
+    },
+    {
+      "title": "Testing throughout the software development lifecycle",
+      "day": null,
+      "points": [
+        "Software development models",
+        "Test levels",
+        "Test types",
+        "Maintenance testing"
+      ]
+    },
+    {
+      "title": "Static testing",
+      "day": null,
+      "points": [
+        "Static testing basics",
+        "Review process"
+      ]
+    },
+    {
+      "title": "Test techniques",
+      "day": null,
+      "points": [
+        "Categories of test techniques",
+        "Black-box test techniques",
+        "White-box test techniques",
+        "Experience-based test techniques"
+      ]
+    },
+    {
+      "title": "Test management",
+      "day": null,
+      "points": [
+        "Test organisation",
+        "Test planning and estimation",
+        "Test monitoring and control",
+        "Configuration management",
+        "Risks and testing",
+        "Defect management"
+      ]
+    },
+    {
+      "title": "Tool support for testing",
+      "day": null,
+      "points": [
+        "Introduction to test tools",
+        "Effective use of tools"
+      ]
+    }
+  ],
+  "practice": "Practical work on days 2 and 3. Ongoing exam preparation. Mock exam with commented correction on day 3. Presentation of concepts, practical exercises and exam preparation.",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we organise with a partner, are specialists in the subjects covered. They are vetted by our in-house teams for both their subject-matter knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these topics in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

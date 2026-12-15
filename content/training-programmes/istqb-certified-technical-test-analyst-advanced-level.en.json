@@ -1,0 +1,92 @@
+{
+  "id": "istqb-certified-technical-test-analyst-advanced-level",
+  "pdfLanguage": "fr",
+  "tagline": "Develop a technical test strategy to assess whether the technical characteristics of a project's deliverables meet requirements.",
+  "intro": "The role of the Technical Test Analyst is to apply a range of techniques to analyse the internal structure of the system and evaluate it in terms of performance, security, reliability, etc.",
+  "duration": "3 days",
+  "objectivesLead": "The course will enable you to:",
+  "objectives": [
+    "Structure the tasks defined in the test strategy according to technical requirements.",
+    "Evaluate the system in terms of technical quality characteristics (performance, security, etc.)",
+    "Understand how to prepare and carry out the appropriate activities, and report on their progress.",
+    "Learn to manage and carry out technical test activities.",
+    "Provide the evidence needed to support evaluations.",
+    "Implement the tools and techniques needed to achieve the defined objectives.",
+    "Prepare for and take the ISTQB Advanced Level Technical Test Analyst certification exam."
+  ],
+  "prerequisites": "The ISTQB Foundation Level certification is required to take the exam. Experience of testing on a software system design project is an advantage, as is the ability to read and understand code.",
+  "audience": "Software testing professionals (delivery teams, test practitioners) who want to specialise in technical and non-functional testing.",
+  "modules": [
+    {
+      "title": "Risk-based testing",
+      "day": null,
+      "points": [
+        "Know the generic risk factors"
+      ]
+    },
+    {
+      "title": "Structure-based testing",
+      "day": null,
+      "points": [
+        "Condition testing",
+        "Decision/condition testing",
+        "Modified condition/decision coverage testing",
+        "Multiple condition testing",
+        "Path testing",
+        "API testing",
+        "Selecting a structure-based technique"
+      ]
+    },
+    {
+      "title": "Analytical techniques",
+      "day": null,
+      "points": [
+        "Use static analysis to detect security, maintainability and testability defects in code",
+        "Mitigate risks in code and software architecture"
+      ]
+    },
+    {
+      "title": "Quality characteristics for technical testing",
+      "day": null,
+      "points": [
+        "Design high-level test cases for security, performance and reliability",
+        "Help the Test Manager define test strategies",
+        "Include maintainability, portability and resource utilisation in a test strategy"
+      ]
+    },
+    {
+      "title": "Reviews",
+      "day": null,
+      "points": [
+        "Review checklist to verify code and architecture from a tester's perspective.",
+        "Review checklist to verify requirements and use cases from a tester's perspective."
+      ]
+    },
+    {
+      "title": "Test tools and automation",
+      "day": null,
+      "points": [
+        "Test tool concepts. Test tool categories",
+        "Keyword-driven test automation",
+        "Performance testing tools"
+      ]
+    },
+    {
+      "title": "Taking the certification",
+      "day": null,
+      "points": [
+        "Revision for the Advanced Level certification",
+        "Mock exam with commented correction"
+      ]
+    }
+  ],
+  "practice": "Illustrations through real-world cases, lessons learned and certification exam preparation exercises throughout the course. The trainer assesses each participant's progress throughout the course using multiple-choice quizzes, role plays, practical work…",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we organise with a partner, are specialists in the subjects covered. They are vetted by our in-house teams for both their subject-matter knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold or have held positions covering these topics in industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Section Formations (FR) : catalogue en grille (proposition A) et fiches détaillées.
+"""Section Formations (FR + EN) : catalogue en grille (proposition A) et fiches détaillées.
 
 Lancé par tools/trainings/build.mjs juste après la génération des pages. Il remplace, dans les pages
-déjà générées, le bloc catalogue de training/ et le bloc formation de trainings/<slug>/ ; tout le
-reste (header, footer, SEO, formulaire d'inscription) est celui du site.
-Données : content/trainings/*.json (prix, sessions…) + content/training-programmes/<id>.json
-(programme repris des PDF « Programme détaillé »). Styles et script : assets/css/formations.css,
-assets/js/formations.js. Rejouable : les blocs sont repérés par des commentaires formations:*.
+déjà générées, le bloc catalogue de training/ (en/training/) et le bloc formation de
+trainings/<slug>/ (en/trainings/<slug>/) ; tout le reste (header, footer, SEO, formulaire
+d'inscription) est celui du site.
+Données : content/trainings/*.json (prix, sessions…) + content/training-programmes/<id>.json et
+<id>.en.json (programme repris des PDF « Programme détaillé »). Styles et script :
+assets/css/formations.css, assets/js/formations.js. Rejouable : les blocs sont repérés par des
+commentaires formations:*.
 """
 import datetime
 import glob
@@ -19,24 +21,108 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TODAY = datetime.date.today().isoformat()
 SITE = "https://q-leap.eu/"
 MAIL = "training@q-leap.eu"
-MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
-MONTHS_SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 LEVELS = {"Débutant": "debutant", "Intermédiaire": "intermediaire", "Avancé": "avance"}
-LEVEL_LABEL = {"debutant": "Débutant", "intermediaire": "Intermédiaire", "avance": "Avancé"}
-
-# Five simple domains instead of seven themes + four other filter groups.
-DOMAINS = [
-    ("istqb", "Certifications ISTQB"),
-    ("ia", "IA & tests"),
-    ("auto", "Automatisation"),
-    ("ba", "Analyse métier & exigences"),
-    ("process", "Maturité des tests"),
-]
 THEME_TO_DOMAIN = {
     "Certifications en Testing (ISTQB)": "istqb", "Fondamentaux": "istqb",
     "Intelligence Artificielle (IA)": "ia", "Automatisation": "auto",
     "Business Analysis & Ingénierie": "ba", "Méthodologies": "process",
 }
+
+# Every visible word, per language. L is the language being built (set in main()).
+TEXT = {
+    "fr": {
+        "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+        "months_short": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+        "weekdays": ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."],
+        "levels": {"debutant": "Débutant", "intermediaire": "Intermédiaire", "avance": "Avancé"},
+        "domains": [("istqb", "Certifications ISTQB"), ("ia", "IA & tests"), ("auto", "Automatisation"),
+                    ("ba", "Analyse métier & exigences"), ("process", "Maturité des tests")],
+        "on_request": "Sur demande", "days": "{n} jours", "vat": "HTVA", "exam_included_short": ", examen compris",
+        "all_levels": "Tous niveaux", "certified": "Certifiante", "next": "Prochaine session", "more_dates": " · +{n} date{s}",
+        "where": "Luxembourg ou à distance", "book": "Réserver",
+        "search_label": "Rechercher une formation", "search_ph": "ISTQB, IA, automatisation, Test Manager…", "domain": "Domaine",
+        "more_filters": "Plus de filtres", "level": "Niveau", "scheduled": "Date planifiée", "sort": "Trier",
+        "sort_next": "Prochaine session", "sort_az": "De A à Z", "sort_price": "Prix croissant", "clear": "Effacer",
+        "empty_title": "Aucune formation ne correspond",
+        "empty_text": 'Essayez un autre mot, ou <button type="button" class="pf-reset" data-reset>effacez les filtres</button>. Une formation sur mesure ? <a class="pf-link" href="{contact}">Parlons-en</a>.',
+        "eyebrow": "Formations certifiantes · Luxembourg & à distance", "cat_title": "Catalogue de formations",
+        "cat_lead": "{n} formations en test logiciel, IA et analyse métier, de la première certification ISTQB au niveau avancé.",
+        "view": "Affichage", "tab_cards": "Formations", "tab_agenda": "Calendrier",
+        "cal_help": "Chaque barre est une session complète, du premier au dernier jour. Cliquez dessus pour vous inscrire : le formulaire s'ouvre avec la date déjà choisie.",
+        "register_short": "S'inscrire", "cal_title": "Calendrier des sessions", "dates": "Les dates", "team": "Session pour mon équipe",
+        "prev_month": "Mois précédent", "next_month": "Mois suivant",
+        "hybrid": "Hybride : présentiel + e-learning", "onsite_or_live": "Présentiel ou classe virtuelle",
+        "faq_price_q": "Combien coûte la formation ?", "faq_price_a": "{price} HTVA par participant{exam}. Pour un groupe ou une session en entreprise, contactez-nous pour un devis.",
+        "faq_price_exam": ", examen de certification compris",
+        "faq_lang_q": "En quelle langue a lieu la formation ?", "faq_lang_a": "La formation est proposée en {langs}.",
+        "lang_names": {"EN": "anglais", "FR": "français", "DE": "allemand"},
+        "faq_prereq_q": "Faut-il un prérequis ?",
+        "faq_mode_q": "La formation est-elle à distance ou en présentiel ?", "faq_mode_a": "Les sessions planifiées sont proposées en présentiel ou en classe virtuelle (Live Virtual Classroom).",
+        "faq_exam_q": "L'examen est-il compris ?", "faq_exam_a": "Oui ({certificate}).",
+        "f_duration": "Durée", "f_price": "Prix", "f_format": "Format", "f_langs": "Langues", "f_cert": "Certification",
+        "exam_included": "Examen compris", "no_exam": "Sans examen",
+        "about": "La formation en bref", "goals": "Ce que vous saurez faire", "audience_prereq": "Public et prérequis",
+        "who": "Pour qui ?", "prereq": "Prérequis", "programme": "Programme", "expand_all": "Tout déplier",
+        "detail_later": "Détail communiqué à l'inscription.", "points": "{n} points",
+        "extra": {"practice": "Pratique et préparation", "exam": "Examen", "trainer": "Votre formateur"},
+        "extra_label": "Pratique, examen, formateur", "faq": "Questions fréquentes", "related": "Pour aller plus loin",
+        "choose": "Choisir une session", "register": "Je m'inscris",
+        "no_date": "Pas de date planifiée pour l'instant. Écrivez-nous pour connaître les prochaines dates.", "ask_date": "Demander une date",
+        "prog_pdf": "Programme détaillé (PDF)", "syllabus_pdf": "Syllabus officiel (PDF)", "booking": "Réserver",
+        "per_person": "HTVA / participant", "exam_note": "Examen de certification compris",
+        "question": "Une question ?", "docs": "Documents", "see_sessions": "Voir les sessions",
+    },
+    "en": {
+        "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "months_short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "levels": {"debutant": "Beginner", "intermediaire": "Intermediate", "avance": "Advanced"},
+        "domains": [("istqb", "ISTQB certifications"), ("ia", "AI & testing"), ("auto", "Test automation"),
+                    ("ba", "Business analysis & requirements"), ("process", "Test maturity")],
+        "on_request": "On request", "days": "{n} days", "vat": "excl. VAT", "exam_included_short": ", exam included",
+        "all_levels": "All levels", "certified": "Certification", "next": "Next session", "more_dates": " · +{n} date{s}",
+        "where": "Luxembourg or online", "book": "Book",
+        "search_label": "Search for a training course", "search_ph": "ISTQB, AI, automation, Test Manager…", "domain": "Topic",
+        "more_filters": "More filters", "level": "Level", "scheduled": "Scheduled date", "sort": "Sort",
+        "sort_next": "Next session", "sort_az": "A to Z", "sort_price": "Lowest price", "clear": "Clear",
+        "empty_title": "No training course matches",
+        "empty_text": 'Try another word, or <button type="button" class="pf-reset" data-reset>clear the filters</button>. Need a tailored course? <a class="pf-link" href="{contact}">Let\'s talk</a>.',
+        "eyebrow": "Certified training · Luxembourg & online", "cat_title": "Training catalogue",
+        "cat_lead": "{n} courses in software testing, AI and business analysis, from your first ISTQB certification to Advanced Level.",
+        "view": "View", "tab_cards": "Courses", "tab_agenda": "Calendar",
+        "cal_help": "Each bar is a full session, from the first to the last day. Click it to register: the form opens with the date already selected.",
+        "register_short": "Register", "cal_title": "Session calendar", "dates": "Dates", "team": "Session for my team",
+        "prev_month": "Previous month", "next_month": "Next month",
+        "hybrid": "Hybrid: classroom + e-learning", "onsite_or_live": "Classroom or virtual class",
+        "faq_price_q": "How much does the course cost?", "faq_price_a": "{price} excl. VAT per participant{exam}. For a group or an in-company session, contact us for a quote.",
+        "faq_price_exam": ", certification exam included",
+        "faq_lang_q": "In which language is the course given?", "faq_lang_a": "The course is available in {langs}.",
+        "lang_names": {"EN": "English", "FR": "French", "DE": "German"},
+        "faq_prereq_q": "Are there any prerequisites?",
+        "faq_mode_q": "Is the course online or in the classroom?", "faq_mode_a": "Scheduled sessions are available in the classroom or as a virtual class (Live Virtual Classroom).",
+        "faq_exam_q": "Is the exam included?", "faq_exam_a": "Yes ({certificate}).",
+        "f_duration": "Duration", "f_price": "Price", "f_format": "Format", "f_langs": "Languages", "f_cert": "Certification",
+        "exam_included": "Exam included", "no_exam": "No exam",
+        "about": "The course at a glance", "goals": "What you will be able to do", "audience_prereq": "Audience and prerequisites",
+        "who": "Who is it for?", "prereq": "Prerequisites", "programme": "Programme", "expand_all": "Expand all",
+        "detail_later": "Details provided on registration.", "points": "{n} topics",
+        "extra": {"practice": "Practice and preparation", "exam": "Exam", "trainer": "Your trainer"},
+        "extra_label": "Practice, exam, trainer", "faq": "Frequently asked questions", "related": "Going further",
+        "choose": "Choose a session", "register": "Register",
+        "no_date": "No date scheduled yet. Write to us to find out about the next dates.", "ask_date": "Request a date",
+        "prog_pdf": "Detailed programme (PDF)", "syllabus_pdf": "Official syllabus (PDF)", "booking": "Book",
+        "per_person": "excl. VAT / participant", "exam_note": "Certification exam included",
+        "question": "A question?", "docs": "Documents", "see_sessions": "See the sessions",
+    },
+}
+LANG = "fr"
+L = TEXT["fr"]
+
+
+def prefix():
+    return "en/" if LANG == "en" else ""
+
+
 ICON = {
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     "place": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -61,22 +147,23 @@ def price_number(text):
 
 
 def euro(value):
-    return f"{value:,}".replace(",", "\u00a0") + "\u00a0€" if value else "Sur demande"
+    return f"{value:,}".replace(",", "\u00a0") + "\u00a0€" if value else L["on_request"]
 
 
 def days(text):
     text = (text or "").strip()
-    return f"{text} jours" if text.isdigit() else text
+    return L["days"].format(n=text) if text.isdigit() else text
 
 
 def languages(text):
-    text = (text or "").replace("Anglais", "EN").replace("Français", "FR")
+    for word, code in (("Anglais", "EN"), ("Français", "FR"), ("Allemand", "DE"), ("English", "EN"), ("French", "FR"), ("German", "DE")):
+        text = (text or "").replace(word, code)
     return " · ".join(part.strip() for part in text.split(",") if part.strip())
 
 
 def date_label(iso):
     d = datetime.date.fromisoformat(iso)
-    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+    return f"{d.day} {L['months'][d.month - 1]} {d.year}"
 
 
 def range_label(start, end):
@@ -84,15 +171,15 @@ def range_label(start, end):
     if a == b:
         return date_label(start)
     if (a.year, a.month) == (b.year, b.month):
-        return f"{a.day}–{b.day} {MONTHS[a.month - 1]} {a.year}"
-    return f"{a.day} {MONTHS[a.month - 1]} – {b.day} {MONTHS[b.month - 1]} {b.year}"
+        return f"{a.day}–{b.day} {L['months'][a.month - 1]} {a.year}"
+    return f"{a.day} {L['months'][a.month - 1]} – {b.day} {L['months'][b.month - 1]} {b.year}"
 
 
 def format_label(text):
     text = text or ""
     if text.startswith("Hybride"):
-        return "Hybride : présentiel + e-learning"
-    return "Présentiel ou classe virtuelle" if "Onsite" in text or "Live" in text else text
+        return L["hybrid"]
+    return L["onsite_or_live"] if "Onsite" in text or "Live" in text else text
 
 
 def load_trainings():
@@ -100,26 +187,27 @@ def load_trainings():
     for path in sorted(glob.glob(os.path.join(ROOT, "content/trainings/*.json"))):
         raw = json.load(open(path, encoding="utf-8"))
         fr = raw["fr"]
-        if raw.get("status") != "published":
+        loc = raw.get(LANG) or {}
+        if raw.get("status") != "published" or not loc.get("slug"):
             continue
         tid = os.path.basename(path)[:-5]
-        filters = fr.get("filters", {})
+        filters = fr.get("filters", {})  # the filters are only kept in French: same values for both languages
         levels = [LEVELS[x] for x in filters.get("niveau", []) if x in LEVELS] or ["debutant"]
         domains = sorted({THEME_TO_DOMAIN[t] for t in filters.get("theme", []) if t in THEME_TO_DOMAIN})
-        sessions = sorted((s for s in fr.get("sessions") or [] if s.get("start", "") >= TODAY), key=lambda s: s["start"])
+        sessions = sorted((s for s in loc.get("sessions") or [] if s.get("start", "") >= TODAY), key=lambda s: s["start"])
         certified = "sans examen" not in (fr.get("certificate") or "").lower()
-        content_path = os.path.join(ROOT, "content", "training-programmes", f"{tid}.json")
+        content_path = os.path.join(ROOT, "content", "training-programmes", f"{tid}{'.en' if LANG == 'en' else ''}.json")
         content = json.load(open(content_path, encoding="utf-8")) if os.path.exists(content_path) else None
         image = (raw.get("image") or {}).get("card", {}).get("src", "")
         trainings.append({
-            "id": tid, "order": raw.get("order", 99), "slug": fr["slug"], "title": strip_tags(fr["title"]),
-            "short": short_title(strip_tags(fr["title"])), "desc": strip_tags(fr.get("description")),
-            "price": price_number(fr.get("price")), "duration": days(fr.get("duration")),
-            "languages": languages(fr.get("languages")) or "FR · EN", "certified": certified,
-            "certificate": fr.get("certificate") or "", "levels": levels, "domains": domains or ["istqb"],
+            "id": tid, "order": raw.get("order", 99), "slug": loc["slug"], "title": strip_tags(loc["title"]),
+            "short": short_title(strip_tags(loc["title"])), "desc": strip_tags(loc.get("description")),
+            "price": price_number(loc.get("price") or fr.get("price")), "duration": days(loc.get("duration")),
+            "languages": languages(loc.get("languages")) or "FR · EN", "certified": certified,
+            "certificate": loc.get("certificate") or "", "levels": levels, "domains": domains or ["istqb"],
             "sessions": sessions, "image": "/" + image if image else "",
-            "content": content, "programPdf": fr.get("programPdf"), "syllabusPdf": fr.get("syllabusPdf"),
-            "seoTitle": fr.get("seoTitle") or fr["title"],
+            "content": content, "programPdf": loc.get("programPdf"), "syllabusPdf": loc.get("syllabusPdf"),
+            "seoTitle": loc.get("seoTitle") or loc["title"],
         })
     return sorted(trainings, key=lambda t: t["order"])
 
@@ -127,19 +215,20 @@ def load_trainings():
 def short_title(title):
     """Full name kept (« Niveau Fondation » matters), only the noisy parts trimmed."""
     title = title.replace("CFTL / ISTQB®", "ISTQB® ").replace("ISTQB®  ", "ISTQB® ").replace(" - Automatiser ses tests avec l'IA", "")
-    title = re.sub(r" - Formation certifiante.*$", "", title)
+    title = re.sub(r" - (Formation certifiante|Building automated tests with AI|ISTQB® certification course).*$", "", title)
     return re.sub(r"\s+[–-]\s+", " – ", title).strip()
 
 
-SITE = "https://q-leap.eu/"
-
-
 def fiche_url(t):
-    return f"/trainings/{t['slug']}/"
+    return f"/{prefix()}trainings/{t['slug']}/"
 
 
 def site_url(path):
     return "/" + path.lstrip("/")
+
+
+def contact_url():
+    return site_url(f"{prefix()}contact/")
 
 
 def image_src(path):
@@ -149,27 +238,27 @@ def image_src(path):
 def tags(t, with_domain=True):
     out = []
     if with_domain:
-        out.append(f'<span class="pf-tag">{e(dict(DOMAINS)[t["domains"][0]])}</span>')
-    lv = t["levels"]
-    label = LEVEL_LABEL[lv[0]] if len(lv) == 1 else "Tous niveaux" if len(lv) == 3 else f"{LEVEL_LABEL[lv[0]]} → {LEVEL_LABEL[lv[-1]]}"
+        out.append(f'<span class="pf-tag">{e(dict(L["domains"])[t["domains"][0]])}</span>')
+    lv, names = t["levels"], L["levels"]
+    label = names[lv[0]] if len(lv) == 1 else L["all_levels"] if len(lv) == 3 else f"{names[lv[0]]} → {names[lv[-1]]}"
     out.append(f'<span class="pf-tag pf-tag--level">{e(label)}</span>')
     if t["certified"]:
-        out.append(f'<span class="pf-tag pf-tag--cert">{ICON["cert"]}Certifiante</span>')
+        out.append(f'<span class="pf-tag pf-tag--cert">{ICON["cert"]}{L["certified"]}</span>')
     return f'<div class="pf-tags">{"".join(out)}</div>'
 
 
 def next_session(t):
     if not t["sessions"]:
-        return '<div class="pf-next pf-next--none">Prochaine session<b>Sur demande</b></div>'
+        return f'<div class="pf-next pf-next--none">{L["next"]}<b>{L["on_request"]}</b></div>'
     s = t["sessions"][0]
     d = datetime.date.fromisoformat(s["start"])
     more = len(t["sessions"]) - 1
-    extra = f" · +{more} date{'s' if more > 1 else ''}" if more else ""
-    return f'<div class="pf-next">Prochaine session<b>{d.day} {MONTHS_SHORT[d.month - 1]} {d.year}</b>{extra}</div>'
+    extra = L["more_dates"].format(n=more, s="s" if more > 1 else "") if more else ""
+    return f'<div class="pf-next">{L["next"]}<b>{d.day} {L["months_short"][d.month - 1]} {d.year}</b>{extra}</div>'
 
 
 def data_attrs(t, groups):
-    text = " ".join([t["title"], t["desc"], " ".join(dict(DOMAINS)[d] for d in t["domains"])])
+    text = " ".join([t["title"], t["desc"], " ".join(dict(L["domains"])[d] for d in t["domains"])])
     if t["content"]:
         text += " " + " ".join(m["title"] for m in t["content"].get("modules", []))
     return (f'data-item="{t["id"]}" data-domains="{" ".join(groups)}" data-levels="{" ".join(t["levels"])}" '
@@ -185,8 +274,8 @@ def card(t, groups):
     {tags(t)}
     <h3><a href="{fiche_url(t)}">{e(t["short"])}</a></h3>
     <p class="pf-card-desc">{e(t["desc"])}</p>
-    <ul class="pf-facts"><li>{ICON["clock"]}{e(t["duration"])}</li><li>{ICON["place"]}Luxembourg ou à distance</li><li>{ICON["lang"]}{e(t["languages"])}</li></ul>
-    <div class="pf-card-foot"><div class="pf-price">{euro(t["price"])}<small>HTVA{", examen compris" if t["certified"] else ""}</small></div>{next_session(t)}</div>
+    <ul class="pf-facts"><li>{ICON["clock"]}{e(t["duration"])}</li><li>{ICON["place"]}{L["where"]}</li><li>{ICON["lang"]}{e(t["languages"])}</li></ul>
+    <div class="pf-card-foot"><div class="pf-price">{euro(t["price"])}<small>{L["vat"]}{L["exam_included_short"] if t["certified"] else ""}</small></div>{next_session(t)}</div>
   </div>
 </article>"""
 
@@ -204,50 +293,50 @@ def agenda(trainings):
         for s, t in items:
             d = datetime.date.fromisoformat(s["start"])
             rows.append(f"""<div class="pf-session" data-session="{t['id']}">
-  <div class="pf-date"><b>{d.day}</b><span>{MONTHS_SHORT[d.month - 1]}</span></div>
-  <div><h4><a href="{fiche_url(t)}">{e(t["short"])}</a></h4><p>{e(range_label(s["start"], s["end"]))} · {e(t["duration"])} · {e(format_label(s["format"]))} · {euro(t["price"])} HTVA</p></div>
-  <a class="pf-btn pf-btn--ghost" href="{fiche_url(t)}#reserver">Réserver</a>
+  <div class="pf-date"><b>{d.day}</b><span>{L["months_short"][d.month - 1]}</span></div>
+  <div><h4><a href="{fiche_url(t)}">{e(t["short"])}</a></h4><p>{e(range_label(s["start"], s["end"]))} · {e(t["duration"])} · {e(format_label(s["format"]))} · {euro(t["price"])} {L["vat"]}</p></div>
+  <a class="pf-btn pf-btn--ghost" href="{fiche_url(t)}#reserver">{L["book"]}</a>
 </div>""")
-        blocks.append(f'<section class="pf-month" data-month="{ym}"><h3>{MONTHS[m - 1]} {y}</h3>{"".join(rows)}</section>')
+        blocks.append(f'<section class="pf-month" data-month="{ym}"><h3>{L["months"][m - 1]} {y}</h3>{"".join(rows)}</section>')
     return "".join(blocks)
 
 
 def toolbar(chips_html, with_more=True):
     return f"""<div class="pf-toolbar">
   <div class="pf-toolbar-row">
-    <label class="pf-search">{ICON["search"]}<span class="pf-visually-hidden">Rechercher une formation</span><input type="search" data-search placeholder="ISTQB, IA, automatisation, Test Manager…" autocomplete="off"></label>
-    <div class="pf-chips" role="group" aria-label="Domaine">{chips_html}</div>
+    <label class="pf-search">{ICON["search"]}<span class="pf-visually-hidden">{L["search_label"]}</span><input type="search" data-search placeholder="{L["search_ph"]}" autocomplete="off"></label>
+    <div class="pf-chips" role="group" aria-label="{L["domain"]}">{chips_html}</div>
   </div>
   <div class="pf-toolbar-row">
-    <button type="button" class="pf-chip pf-more-btn" data-more aria-expanded="false">Plus de filtres<span></span></button>
+    <button type="button" class="pf-chip pf-more-btn" data-more aria-expanded="false">{L["more_filters"]}<span></span></button>
     <div class="pf-toolbar-row pf-extra" style="margin:0">
-      <select class="pf-select" data-level aria-label="Niveau"><option value="">Tous niveaux</option><option value="debutant">Débutant</option><option value="intermediaire">Intermédiaire</option><option value="avance">Avancé</option></select>
-      <label class="pf-toggle"><input type="checkbox" data-certified>Certifiante</label>
-      <label class="pf-toggle"><input type="checkbox" data-scheduled>Date planifiée</label>
-      <select class="pf-select" data-sort aria-label="Trier"><option value="next">Prochaine session</option><option value="az">De A à Z</option><option value="price">Prix croissant</option></select>
+      <select class="pf-select" data-level aria-label="{L["level"]}"><option value="">{L["all_levels"]}</option>{"".join(f'<option value="{k}">{v}</option>' for k, v in L["levels"].items())}</select>
+      <label class="pf-toggle"><input type="checkbox" data-certified>{L["certified"]}</label>
+      <label class="pf-toggle"><input type="checkbox" data-scheduled>{L["scheduled"]}</label>
+      <select class="pf-select" data-sort aria-label="{L["sort"]}"><option value="next">{L["sort_next"]}</option><option value="az">{L["sort_az"]}</option><option value="price">{L["sort_price"]}</option></select>
     </div>
     <span class="pf-count" data-count aria-live="polite"></span>
-    <button type="button" class="pf-reset" data-reset hidden>Effacer</button>
+    <button type="button" class="pf-reset" data-reset hidden>{L["clear"]}</button>
   </div>
 </div>"""
 
 
 def empty_state():
-    return f"""<div class="pf-empty" data-empty hidden><h3>Aucune formation ne correspond</h3>
-<p>Essayez un autre mot, ou <button type="button" class="pf-reset" data-reset>effacez les filtres</button>. Une formation sur mesure ? <a class="pf-link" href="{site_url("contact/")}">Parlons-en</a>.</p></div>"""
+    return f"""<div class="pf-empty" data-empty hidden><h3>{L["empty_title"]}</h3>
+<p>{L["empty_text"].format(contact=contact_url())}</p></div>"""
 
 
 def catalogue_a(trainings):
-    counts = {k: sum(k in t["domains"] for t in trainings) for k, _ in DOMAINS}
-    chips = "".join(f'<button type="button" class="pf-chip" data-domain-button="{k}" aria-pressed="false">{e(label)}<span>{counts[k]}</span></button>' for k, label in DOMAINS)
+    counts = {k: sum(k in t["domains"] for t in trainings) for k, _ in L["domains"]}
+    chips = "".join(f'<button type="button" class="pf-chip" data-domain-button="{k}" aria-pressed="false">{e(label)}<span>{counts[k]}</span></button>' for k, label in L["domains"])
     cards = "".join(card(t, t["domains"]) for t in trainings)
     return f"""<section class="pf pf-section" data-catalogue aria-labelledby="pf-cat-title"><div class="pf-wrap">
   <div class="pf-cat-head">
-    <div><p class="pf-eyebrow">Formations certifiantes · Luxembourg & à distance</p><h2 class="pf-title" id="pf-cat-title">Catalogue de formations</h2>
-    <p class="pf-lead">{len(trainings)} formations en test logiciel, IA et analyse métier, de la première certification ISTQB au niveau avancé.</p></div>
-    <div class="pf-tabs" role="tablist" aria-label="Affichage">
-      <button type="button" class="pf-tab" role="tab" data-view="cards" aria-controls="pf-view-cards" aria-selected="true">Formations</button>
-      <button type="button" class="pf-tab" role="tab" data-view="agenda" aria-controls="pf-view-agenda" aria-selected="false">Calendrier</button>
+    <div><p class="pf-eyebrow">{e(L["eyebrow"])}</p><h2 class="pf-title" id="pf-cat-title">{L["cat_title"]}</h2>
+    <p class="pf-lead">{L["cat_lead"].format(n=len(trainings))}</p></div>
+    <div class="pf-tabs" role="tablist" aria-label="{L["view"]}">
+      <button type="button" class="pf-tab" role="tab" data-view="cards" aria-controls="pf-view-cards" aria-selected="true">{L["tab_cards"]}</button>
+      <button type="button" class="pf-tab" role="tab" data-view="agenda" aria-controls="pf-view-agenda" aria-selected="false">{L["tab_agenda"]}</button>
     </div>
   </div>
   {toolbar(chips)}
@@ -256,20 +345,11 @@ def catalogue_a(trainings):
 </div></section>"""
 
 
-def session_mail(t, s):
-    """mailto link asking for one precise session; only facts already on the page go in it."""
-    from urllib.parse import quote
-    when = range_label(s["start"], s["end"])
-    subject = f"Inscription : {t['short']} (session du {when})"
-    body = (f"Bonjour,\n\nJe souhaite m'inscrire à la formation « {t['short']} », session du {when}.\n\n"
-            "Prénom et nom :\nSociété :\nNombre de participants :\nTéléphone :\n\nMerci.")
-    return f"mailto:{MAIL}?subject={quote(subject)}&body={quote(body)}"
-
-
-def calendar(trainings, title="Calendrier des sessions", single=False):
+def calendar(trainings, title=None, single=False):
+    title = title or L["cal_title"]
     data = [{"id": t["id"], "title": t["short"], "domain": t["domains"][0], "start": s["start"], "end": s["end"] or s["start"],
              "when": range_label(s["start"], s["end"]), "duration": t["duration"], "format": format_label(s["format"]), "url": fiche_url(t),
-             "mail": session_mail(t, s), "price": euro(t["price"]), "page": f"{SITE}trainings/{t['slug']}/"}
+             "eventId": s.get("eventId") or "", "price": euro(t["price"]), "page": f"{SITE}{prefix()}trainings/{t['slug']}/"}
             for t in trainings for s in t["sessions"]]
     data.sort(key=lambda x: x["start"])
     if not data:
@@ -277,13 +357,13 @@ def calendar(trainings, title="Calendrier des sessions", single=False):
     def item(x):
         name = "" if single else f"<span>{e(x['title'])}</span>"
         return (f'<li class="pf-cal-item" data-cal-item="{x["id"]}"><b>{e(x["when"])} · {e(x["duration"])}</b>{name}<small>{e(x["format"])}</small>'
-                f'<div class="pf-cal-actions"><a class="pf-cal-mail" href="{e(x["mail"])}">Demander cette session</a></div></li>')
+                f'<div class="pf-cal-actions"><a class="pf-cal-mail" href="#reserver">{L["register_short"]}</a></div></li>')
     fallback = "".join(item(x) for x in data)
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    days = "".join(f"<span>{d}</span>" for d in ("lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."))
+    days = "".join(f"<span>{d}</span>" for d in L["weekdays"])
     return f"""<section class="pf-cal{' pf-cal--single' if single else ''}" data-calendar aria-labelledby="pf-cal-title">
-  <div class="pf-cal-top"><div><h2 id="pf-cal-title">{e(title)}</h2><p>Chaque barre est une session complète, du premier au dernier jour. Cliquez dessus : un e-mail pré-rempli s'ouvre pour demander votre place à <a class="pf-link" href="mailto:{MAIL}">{MAIL}</a>.</p></div>
-    <div class="pf-cal-nav"><button type="button" data-cal-prev aria-label="Mois précédent">‹</button><b data-cal-month aria-live="polite"></b><button type="button" data-cal-next aria-label="Mois suivant">›</button></div></div>
+  <div class="pf-cal-top"><div><h2 id="pf-cal-title">{e(title)}</h2><p>{e(L["cal_help"])}</p></div>
+    <div class="pf-cal-nav"><button type="button" data-cal-prev aria-label="{L["prev_month"]}">‹</button><b data-cal-month aria-live="polite"></b><button type="button" data-cal-next aria-label="{L["next_month"]}">›</button></div></div>
   <div class="pf-cal-head" aria-hidden="true">{days}</div>
   <div class="pf-cal-grid" data-cal-grid></div>
   <ul class="pf-cal-list" data-cal-list>{fallback}</ul>
@@ -291,89 +371,86 @@ def calendar(trainings, title="Calendrier des sessions", single=False):
 </section>"""
 
 
-# ---------------------------------------------------------------- variant E: synthesis (search + one row of chips, sessions strip, calendar)
-
 def faq(t):
     """Questions answered only with facts already published on the page (price, exam, format, prerequisites)."""
     c = t["content"] or {}
+    langs = ", ".join(L["lang_names"].get(code.strip(), code.strip()) for code in t["languages"].split("·"))
     items = [
-        ("Combien coûte la formation ?", f"{euro(t['price'])} HTVA par participant{', examen de certification compris' if t['certified'] else ''}. Pour un groupe ou une session en entreprise, contactez-nous pour un devis."),
-        ("En quelle langue a lieu la formation ?", f"La formation est proposée en {t['languages'].replace(' · ', ', ').replace('EN', 'anglais').replace('FR', 'français').replace('DE', 'allemand')}."),
+        (L["faq_price_q"], L["faq_price_a"].format(price=euro(t["price"]), exam=L["faq_price_exam"] if t["certified"] else "")),
+        (L["faq_lang_q"], L["faq_lang_a"].format(langs=langs)),
     ]
     if c.get("prerequisites"):
-        items.insert(1, ("Faut-il un prérequis ?", c["prerequisites"]))
+        items.insert(1, (L["faq_prereq_q"], c["prerequisites"]))
     if any("Live" in (s["format"] or "") and "Onsite" in (s["format"] or "") for s in t["sessions"]):
-        items.insert(1, ("La formation est-elle à distance ou en présentiel ?", "Les sessions planifiées sont proposées en présentiel ou en classe virtuelle (Live Virtual Classroom)."))
+        items.insert(1, (L["faq_mode_q"], L["faq_mode_a"]))
     if t["certified"]:
-        items.append(("L'examen est-il compris ?", f"Oui ({t['certificate']})."))
+        items.append((L["faq_exam_q"], L["faq_exam_a"].format(certificate=t["certificate"])))
     return items
 
 
 def fiche(t, trainings):
     c = t["content"] or {}
-    facts = [("Durée", t["duration"]), ("Prix", f"{euro(t['price'])} HTVA"), ("Format", "Luxembourg ou à distance"),
-             ("Langues", t["languages"]), ("Certification", "Examen compris" if t["certified"] else "Sans examen")]
+    facts = [(L["f_duration"], t["duration"]), (L["f_price"], f"{euro(t['price'])} {L['vat']}"), (L["f_format"], L["where"]),
+             (L["f_langs"], t["languages"]), (L["f_cert"], L["exam_included"] if t["certified"] else L["no_exam"])]
     facts_bar = "".join(f"<li><dl><dt>{k}</dt><dd>{e(v)}</dd></dl></li>" for k, v in facts)
     sections = []
     intro = c.get("intro") or t["desc"]
     tagline = c.get("tagline")
-    sections.append(f'<section aria-labelledby="pf-about"><h2 id="pf-about">La formation en bref</h2>{f"<p class=pf-intro>{e(tagline)}</p>" if tagline else ""}<p style="margin-top:14px">{e(intro)}</p></section>')
+    sections.append(f'<section aria-labelledby="pf-about"><h2 id="pf-about">{L["about"]}</h2>{f"<p class=pf-intro>{e(tagline)}</p>" if tagline else ""}<p style="margin-top:14px">{e(intro)}</p></section>')
     if t["sessions"]:
-        sections.append(calendar([t], "Les dates", single=True))
+        sections.append(calendar([t], L["dates"], single=True))
     if c.get("objectives"):
         lis = "".join(f"<li>{e(o)}</li>" for o in c["objectives"])
-        sections.append(f'<section aria-labelledby="pf-goals"><h2 id="pf-goals">Ce que vous saurez faire</h2><ul class="pf-objectives">{lis}</ul></section>')
+        sections.append(f'<section aria-labelledby="pf-goals"><h2 id="pf-goals">{L["goals"]}</h2><ul class="pf-objectives">{lis}</ul></section>')
     if c.get("audience") or c.get("prerequisites"):
         aud = c.get("audience", "")
         if c.get("audienceList"):
             aud += " " + ", ".join(c["audienceList"]) + "."
-        sections.append(f"""<section class="pf-two" aria-label="Public et prérequis">
-  <div class="pf-box"><h3>Pour qui ?</h3><p>{e(aud.strip())}</p></div>
-  <div class="pf-box"><h3>Prérequis</h3><p>{e(c.get("prerequisites", ""))}</p></div></section>""")
+        sections.append(f"""<section class="pf-two" aria-label="{L["audience_prereq"]}">
+  <div class="pf-box"><h3>{L["who"]}</h3><p>{e(aud.strip())}</p></div>
+  <div class="pf-box"><h3>{L["prereq"]}</h3><p>{e(c.get("prerequisites", ""))}</p></div></section>""")
     if c.get("modules"):
         det = []
         for i, m in enumerate(c["modules"], 1):
             pts = "".join(f"<li>{e(p)}</li>" for p in m.get("points", []))
-            body = f"<ul>{pts}</ul>" if pts else "<p>Détail communiqué à l'inscription.</p>"
-            meta = m.get("day") or (f"{len(m['points'])} points" if m.get("points") else "")
+            body = f"<ul>{pts}</ul>" if pts else f"<p>{L['detail_later']}</p>"
+            meta = m.get("day") or (L["points"].format(n=len(m["points"])) if m.get("points") else "")
             det.append(f'<details{" open" if i == 1 else ""}><summary><i>{i:02d}</i><span>{e(m["title"])}</span><small>{e(meta)}</small></summary><div class="pf-acc-body">{body}</div></details>')
-        sections.append(f"""<section aria-labelledby="pf-prog"><div class="pf-acc-head"><h2 id="pf-prog">Programme</h2><button type="button" class="pf-acc-toggle" data-acc-toggle>Tout déplier</button></div>
+        sections.append(f"""<section aria-labelledby="pf-prog"><div class="pf-acc-head"><h2 id="pf-prog">{L["programme"]}</h2><button type="button" class="pf-acc-toggle" data-acc-toggle>{L["expand_all"]}</button></div>
 <div class="pf-acc" data-acc>{"".join(det)}</div></section>""")
     extra = [(k, c.get(k)) for k in ("practice", "exam", "trainer") if c.get(k)]
     if extra:
-        names = {"practice": "Pratique et préparation", "exam": "Examen", "trainer": "Votre formateur"}
+        names = L["extra"]
         boxes = "".join(f'<div class="pf-box"><h3>{names[k]}</h3><p>{e(v)}</p></div>' for k, v in extra)
-        sections.append(f'<section class="pf-two" aria-label="Pratique, examen, formateur">{boxes}</section>')
+        sections.append(f'<section class="pf-two" aria-label="{L["extra_label"]}">{boxes}</section>')
     q = "".join(f'<details><summary><span>{e(a)}</span></summary><div class="pf-acc-body"><p>{e(b)}</p></div></details>' for a, b in faq(t))
-    sections.append(f'<section aria-labelledby="pf-faq"><h2 id="pf-faq">Questions fréquentes</h2><div class="pf-acc pf-faq">{q}</div></section>')
+    sections.append(f'<section aria-labelledby="pf-faq"><h2 id="pf-faq">{L["faq"]}</h2><div class="pf-acc pf-faq">{q}</div></section>')
     related = [r for r in trainings if r["id"] != t["id"] and set(r["domains"]) & set(t["domains"])][:3]
     if related:
-        rel = "".join(f'<a href="{fiche_url(r)}">{tags(r, with_domain=False)}<b>{e(r["short"])}</b><span>{e(r["duration"])} · {euro(r["price"])} HTVA</span></a>' for r in related)
-        sections.append(f'<section aria-labelledby="pf-rel"><h2 id="pf-rel">Pour aller plus loin</h2><div class="pf-related">{rel}</div></section>')
+        rel = "".join(f'<a href="{fiche_url(r)}">{tags(r, with_domain=False)}<b>{e(r["short"])}</b><span>{e(r["duration"])} · {euro(r["price"])} {L["vat"]}</span></a>' for r in related)
+        sections.append(f'<section aria-labelledby="pf-rel"><h2 id="pf-rel">{L["related"]}</h2><div class="pf-related">{rel}</div></section>')
 
     if t["sessions"]:
-        slots = "".join(f'<li class="pf-slot"><label><input type="radio" name="pf-session" value="{s["start"]}" data-when="{e(range_label(s["start"], s["end"]))}" data-end="{s["end"] or s["start"]}" data-format="{e(format_label(s["format"]))}" data-mail="{e(session_mail(t, s))}"{" checked" if i == 0 else ""}><span><b>{e(range_label(s["start"], s["end"]))}</b><span>{e(format_label(s["format"]))}</span></span></label></li>' for i, s in enumerate(t["sessions"][:5]))
-        slots_html = f'<h3>Choisir une session</h3><ul class="pf-slots">{slots}</ul>'
-        cta = "Je m'inscris"
+        slots = "".join(f'<li class="pf-slot"><label><input type="radio" name="pf-session" value="{s["start"]}" data-when="{e(range_label(s["start"], s["end"]))}" data-end="{s["end"] or s["start"]}" data-format="{e(format_label(s["format"]))}" data-event="{e(s.get("eventId") or "")}"{" checked" if i == 0 else ""}><span><b>{e(range_label(s["start"], s["end"]))}</b><span>{e(format_label(s["format"]))}</span></span></label></li>' for i, s in enumerate(t["sessions"][:5]))
+        slots_html = f'<h3>{L["choose"]}</h3><ul class="pf-slots">{slots}</ul>'
+        cta = L["register"]
     else:
-        slots_html = '<p class="pf-book-help" style="border:0;padding:0;margin-top:18px">Pas de date planifiée pour l\'instant. Écrivez-nous pour connaître les prochaines dates.</p>'
-        cta = "Demander une date"
+        slots_html = f'<p class="pf-book-help" style="border:0;padding:0;margin-top:18px">{e(L["no_date"])}</p>'
+        cta = L["ask_date"]
     docs = []
-    for label, key in (("Programme détaillé (PDF)", "programPdf"), ("Syllabus officiel (PDF)", "syllabusPdf")):
+    for label, key in ((L["prog_pdf"], "programPdf"), (L["syllabus_pdf"], "syllabusPdf")):
         if t.get(key):
             docs.append(f'<a class="pf-link" href="{site_url(e(t[key]))}" target="_blank" rel="noopener">{label}</a>')
-    aside = f"""<aside class="pf-aside" id="reserver" aria-label="Réserver">
-  <div class="pf-book"><div class="pf-book-price">{euro(t["price"])}<small>HTVA / participant</small></div>
-    {'<p class="pf-book-note">Examen de certification compris</p>' if t["certified"] else ""}
+    aside = f"""<aside class="pf-aside" id="reserver" aria-label="{L["booking"]}">
+  <div class="pf-book"><div class="pf-book-price">{euro(t["price"])}<small>{L["per_person"]}</small></div>
+    {f'<p class="pf-book-note">{L["exam_note"]}</p>' if t["certified"] else ""}
     {slots_html}
-    <a class="pf-btn pf-btn--primary pf-btn--block" href="#form-ninja" data-register>{cta}</a>
-    {f'<a class="pf-btn pf-btn--ghost pf-btn--block" href="{e(session_mail(t, t["sessions"][0]))}" data-mail-session>Demander cette session par e-mail</a>' if t["sessions"] else ""}
-    {f'<button type="button" class="pf-btn pf-btn--ghost pf-btn--block" data-ics-session data-title="{e(t["short"])}" data-page="{SITE}trainings/{t["slug"]}/" hidden>Ajouter à mon agenda</button>' if t["sessions"] else ""}
-    <a class="pf-btn pf-btn--ghost pf-btn--block" href="{site_url("contact/")}">Session pour mon équipe</a>
-    <p class="pf-book-help">Une question ? <a class="pf-link" href="mailto:training@q-leap.eu">training@q-leap.eu</a> · <span class="pf-nowrap">+352 20 21 17</span></p></div>
-  {f'<div class="pf-docs"><b>Documents</b>{"".join(docs)}</div>' if docs else ""}
+    <a class="pf-btn pf-btn--primary pf-btn--block" href="#form-ninja" data-register data-title="{e(t["short"])}">{cta}</a>
+    <a class="pf-btn pf-btn--ghost pf-btn--block" href="{contact_url()}">{L["team"]}</a>
+    <p class="pf-book-help">{L["question"]} <a class="pf-link" href="mailto:training@q-leap.eu">training@q-leap.eu</a> · <span class="pf-nowrap">+352 20 21 17</span></p></div>
+  {f'<div class="pf-docs"><b>{L["docs"]}</b>{"".join(docs)}</div>' if docs else ""}
 </aside>"""
-    mobile = f'<div class="pf-mobile-bar"><div class="pf-price">{euro(t["price"])}<small>{e(t["duration"])} · HTVA</small></div><a class="pf-btn pf-btn--primary" href="#reserver">{"Voir les sessions" if t["sessions"] else "Demander une date"}</a></div>'
+    mobile = f'<div class="pf-mobile-bar"><div class="pf-price">{euro(t["price"])}<small>{e(t["duration"])} · {L["vat"]}</small></div><a class="pf-btn pf-btn--primary" href="#reserver">{L["see_sessions"] if t["sessions"] else L["ask_date"]}</a></div>'
     return f"""<div class="pf pf-fiche" data-fiche>
 <div class="pf-facts-bar"><div class="pf-wrap"><ul>{facts_bar}</ul></div></div>
 <div class="pf-section"><div class="pf-wrap pf-layout"><div class="pf-main">{"".join(sections)}</div>{aside}</div></div>
@@ -413,23 +490,26 @@ def with_assets(page, depth):
 
 
 def update_catalogue(trainings):
-    path = os.path.join(ROOT, "training/index.html")
+    depth = 2 if LANG == "en" else 1
+    path = os.path.join(ROOT, f"{prefix()}training/index.html")
     page = open(path, encoding="utf-8", newline="").read()
-    markup = relative(catalogue_a(trainings), 1)
+    markup = relative(catalogue_a(trainings), depth)
     new = swap_marked(page, "catalogue", markup)
     if new is None:  # first run: the two Elementor sections of the old catalogue (title + grid)
         starts = [m.start() for m in re.finditer(r"<section [^>]*elementor-top-section", page)]
-        first = next(i for i, s in enumerate(starts) if "Catalogue de formations" in page[s:starts[i + 1]])
+        heading = "Training catalog" if LANG == "en" else "Catalogue de formations"
+        first = next(i for i, s in enumerate(starts) if heading in page[s:starts[i + 1]])
         new = page[:starts[first]] + wrap("catalogue", markup) + page[starts[first + 2]:]
-    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, 1))
+    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, depth))
 
 
 def update_fiche(t, trainings):
-    path = os.path.join(ROOT, f"trainings/{t['slug']}/index.html")
+    depth = 3 if LANG == "en" else 2
+    path = os.path.join(ROOT, f"{prefix()}trainings/{t['slug']}/index.html")
     if not os.path.exists(path):
         return False
     page = open(path, encoding="utf-8", newline="").read()
-    markup = relative(fiche(t, trainings), 2)
+    markup = relative(fiche(t, trainings), depth)
     new = swap_marked(page, "fiche", markup)
     if new is None:
         a = page.index('<section class="trainings_page_info">')
@@ -440,7 +520,7 @@ def update_fiche(t, trainings):
     new = new.replace("</head>", faq_ld + "\n</head>", 1)
     if 'class="pf-fiche-page' not in new:
         new = re.sub(r'<body class="', '<body class="pf-fiche-page ', new, count=1)
-    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, 2))
+    open(path, "w", encoding="utf-8", newline="").write(with_assets(new, depth))
     return True
 
 
@@ -452,10 +532,13 @@ def faq_structured_data(t):
 
 
 def main():
-    trainings = load_trainings()
-    update_catalogue(trainings)
-    done = sum(update_fiche(t, trainings) for t in trainings)
-    print(f"Formations : catalogue + {done} fiches ({sum(1 for t in trainings if t['content'])} avec programme détaillé)")
+    global LANG, L
+    for LANG in ("fr", "en"):
+        L = TEXT[LANG]
+        trainings = load_trainings()
+        update_catalogue(trainings)
+        done = sum(update_fiche(t, trainings) for t in trainings)
+        print(f"Formations {LANG} : catalogue + {done} fiches ({sum(1 for t in trainings if t['content'])} avec programme détaillé)")
 
 
 if __name__ == "__main__":

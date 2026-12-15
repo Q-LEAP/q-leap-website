@@ -1,0 +1,85 @@
+{
+  "id": "iqbba-analyste-metier-certifie-niveau-fondation",
+  "pdfLanguage": "fr",
+  "tagline": "Carry out the tasks inherent to business analysis.",
+  "intro": "This course explores all the tasks, knowledge, tools and techniques needed to identify and formalise business needs in order to propose innovative solutions. Over three days, participants are guided through the key phases of business analysis, gaining the essential knowledge to pass the IQBBA Foundation Level Business Analyst certification exam.",
+  "duration": "3 days",
+  "objectivesLead": "The course enables participants to:",
+  "objectives": [
+    "Understand the discipline of Business Analysis.",
+    "Identify an organisation's business processes and stakeholders.",
+    "Understand how to model a business requirement based on an expressed need.",
+    "Define and validate a business requirements baseline.",
+    "Know the tools, techniques and methods available to the business analyst.",
+    "Prepare for and take the official IQBBA certification exam."
+  ],
+  "prerequisites": "Basic knowledge of the software (information systems) lifecycle, specification and design. There are no prerequisites to take the exam.",
+  "audience": "The course is specifically aimed at professionals in business process analysis and solution modelling, such as business owners (MOA), project owner assistants (AMOA), Product Owners, product designers, architects and business analysts. If you are involved in business process analysis, this course is designed to meet your needs and deepen your skills.",
+  "modules": [
+    {
+      "title": "Business Analysis Fundamentals",
+      "day": null,
+      "points": [
+        "Terms and definitions",
+        "Role of a Business Analyst",
+        "Overview of Business Analysis activities."
+      ]
+    },
+    {
+      "title": "Strategy Definition",
+      "day": null,
+      "points": [
+        "Internal analysis: vision, mission, business goals, business process analysis, the concept of business needs and gap analysis.",
+        "External analysis: market research and analysis, identification of needs.",
+        "Stakeholder identification",
+        "Solution proposal and analysis",
+        "Project initiation."
+      ]
+    },
+    {
+      "title": "Management of the Business Analysis Process",
+      "day": null,
+      "points": [
+        "Introduction.",
+        "Business analysis approaches: traditional and Agile environments, interdisciplinary approach",
+        "Communication",
+        "Work products",
+        "Tools and techniques: tools, techniques, notations."
+      ]
+    },
+    {
+      "title": "Requirements Engineering in Business Analysis",
+      "day": null,
+      "points": [
+        "Requirements development: elicitation, analysis and modelling, specification, verification and validation.",
+        "Requirements management: information architecture, requirements communication, traceability, configuration management, solution scope management, quality assurance.",
+        "Tools and techniques: tools, techniques, notations."
+      ]
+    },
+    {
+      "title": "Solution Evaluation and Optimisation",
+      "day": null,
+      "points": [
+        "Evaluation",
+        "Optimisation"
+      ]
+    },
+    {
+      "title": "Taking the Certification Exam",
+      "day": null,
+      "points": [
+        "Tips and revision, mock exam",
+        "Taking the exam."
+      ]
+    }
+  ],
+  "practice": "Foundation exam questions covering the IQBBA 3.0 syllabus levels (K1, K2 and K3), with practical exercises in line with the official IQBBA syllabus. Continuous revision is built into the course.",
+  "exam": null,
+  "trainer": "The experts who lead our courses, or those we run with a partner, are specialists in the subjects covered. Our in-house teams validate them on both their business knowledge and their teaching skills, for every course they teach. They have at least five to ten years of experience in their field and hold, or have held, positions covering these topics in companies.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}
