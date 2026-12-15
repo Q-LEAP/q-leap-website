@@ -1,0 +1,96 @@
+{
+  "id": "tester-avec-lia-generative-formation-certifiante-istqb",
+  "pdfLanguage": "en",
+  "tagline": "Official ISTQB reference, a key new skill for testers",
+  "intro": "Generative AI is transforming software testing. This course teaches testers how to effectively prompt large language models for test design, understand the risks of using generative AI, and contribute to a testing strategy within their organization. Based on the official ISTQB® Testing with Generative AI syllabus, it combines theory, demos, and hands-on workshops.",
+  "duration": "2 days",
+  "objectivesLead": "This training aims to:",
+  "objectives": [
+    "Develop practical skills in prompting large language models for software testing.",
+    "Gain insight into the risks and mitigations of using generative AI for software testing.",
+    "Contribute effectively to the definition and implementation of a generative AI strategy & roadmap for software testing within an organization."
+  ],
+  "prerequisites": "A valid ISTQB Certified Tester Foundation Level (CTFL) certificate is required to take the exam. Basic knowledge of software testing is expected, and no prior knowledge of AI is required.",
+  "audience": "Anyone involved in using GenAI for SW testing",
+  "audienceList": [
+    "Business Analyst and Product Owner Developer",
+    "Test Manager and Tester",
+    "Quality Manager",
+    "Test centre manager",
+    "IT director"
+  ],
+  "modules": [
+    {
+      "title": "Introduction to Generative AI for Software Testing",
+      "day": "Day 1",
+      "points": [
+        "Generative AI Foundations and Key Concepts",
+        "Types of AI: symbolic AI, classical machine learning, deep learning, and generative AI.",
+        "Prompt writing with text and images inputs.",
+        "Generative AI in Software Testing: Core Principles",
+        "Key LLM capabilities for test tasks."
+      ]
+    },
+    {
+      "title": "Prompt Engineering for Effective Software Testing",
+      "day": "Day 1",
+      "points": [
+        "Effective Prompt Development",
+        "Prompt Engineering Techniques for Software Testing tasks .",
+        "Evaluation of Generative AI Results",
+        "Prompt refinement for Software Test Tasks."
+      ]
+    },
+    {
+      "title": "Managing Risks of Generative AI in Software Testing",
+      "day": "Day 2",
+      "points": [
+        "Hallucinations, Reasoning Errors and Biases.",
+        "Data Privacy and Security Risks of Generative AI in Software Testing.",
+        "Energy Consumption and Environmental Impact of Generative AI for Software Testing.",
+        "Regulations, Standards and Best Practice Frameworks."
+      ]
+    },
+    {
+      "title": "LLM-Powered Test Infrastructure",
+      "day": "Day 2",
+      "points": [
+        "Architectural Approaches for LLM-Powered Test Infrastructure.",
+        "Fine-Tuning and LLMOps: Optimizing Generative AI for Software Testing."
+      ]
+    },
+    {
+      "title": "Deploying and Integrating Generative AI in Test organizations",
+      "day": "Day 2",
+      "points": [
+        "Roadmap for Adoption of Generative AI in Software Testing.",
+        "Manage Change when Adopting Generative AI for Software Testing.",
+        "Selection of LLMs/SLMs for Software Test Tasks.",
+        "Phases when Adopting Generative AI in Software Testing."
+      ]
+    },
+    {
+      "title": "Certification Exam",
+      "day": "Day 2 at 4pm or later",
+      "points": [
+        "Multiple choice questionnaire",
+        "40 questions",
+        "1 hour",
+        "65% correct answers required"
+      ]
+    }
+  ],
+  "practice": "This training is 50% hands-on, with numerous exercises and practical activities. Theory is interspersed throughout the course to ensure a dynamic pace and continuous application of concepts related to AI and machine learning in software testing.",
+  "exam": "Certification Exam (Day 2 at 4pm or later): Multiple choice questionnaire, 40 questions, 1 hour, 65% correct answers required",
+  "trainer": null,
+  "other": [
+    {
+      "title": "Format",
+      "text": "online or onsite"
+    },
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

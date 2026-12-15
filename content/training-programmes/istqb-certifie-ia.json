@@ -1,0 +1,130 @@
+{
+  "id": "istqb-certifie-ia",
+  "pdfLanguage": "en",
+  "tagline": "Mastering AI Testing: Trends, Implementation, and Challenges in Machine Learning.",
+  "intro": "The course aims to provide a comprehensive understanding of current and future AI trends, its implementation across industries, and its impact on various sectors. It focuses on developing essential skills in testing machine learning models, addressing challenges like bias and transparency, and learning how to design and execute AI-specific test scenarios.",
+  "duration": "4 days",
+  "objectivesLead": "This training aims to:",
+  "objectives": [
+    "Understanding current and future trends in artificial intelligence, its implementation, and its impact on business sectors.",
+    "Developing skills in testing ML models by addressing challenges such as bias and transparency.",
+    "Learning how to design and execute AI-specific test scenarios."
+  ],
+  "prerequisites": "The mandatory prerequisite for taking the ISTQB® Certified Tester AI Testing exam is that candidates have achieved ISTQB® Certified Tester − Foundation Level certification.",
+  "audience": "Software testers, quality assurance professionals, AI engineers, and developers, along with product owners, project managers, and quality managers, play key roles. Analysts, consultants, and professionals in AI-dependent sectors also benefit from these advancements.",
+  "modules": [
+    {
+      "title": "Introduction to AI",
+      "day": "Day 1",
+      "points": [
+        "Types of AI: Narrow AI, General AI, and Superintelligent AI",
+        "AI as a Service (AIaaS)",
+        "Standards and regulations"
+      ]
+    },
+    {
+      "title": "Quality Characteristics of AI Systems",
+      "day": "Day 1",
+      "points": [
+        "Flexibility, adaptability, and autonomy",
+        "Bias, ethics, and security in AI",
+        "Transparency, interpretability, and explainability"
+      ]
+    },
+    {
+      "title": "Overview of Machine Learning (ML)",
+      "day": "Day 1",
+      "points": [
+        "ML workflow and algorithm selection",
+        "Overfitting, underfitting"
+      ]
+    },
+    {
+      "title": "ML - Data",
+      "day": "Day 2",
+      "points": [
+        "Training, validation, and test datasets",
+        "Data quality issues and their impact on ML models",
+        "Data labeling and approaches"
+      ]
+    },
+    {
+      "title": "Measuring Functional Performance of ML",
+      "day": "Day 2",
+      "points": [
+        "Confusion matrix and performance in ML",
+        "Limits and test suites for ML models"
+      ]
+    },
+    {
+      "title": "ML - Neural Networks and Testing",
+      "day": "Day 2",
+      "points": [
+        "Introduction to neural networks",
+        "Implementing a simple perceptron",
+        "Coverage measures for neural networks",
+        "Challenges in testing autonomous systems"
+      ]
+    },
+    {
+      "title": "Testing AI-Based Systems - Overview",
+      "day": "Day 3",
+      "points": [
+        "Specification and test levels",
+        "Test data and approaches",
+        "Testing automation biases"
+      ]
+    },
+    {
+      "title": "Testing AI Quality Characteristics",
+      "day": "Day 3",
+      "points": [
+        "Challenges in testing autonomous systems",
+        "Addressing algorithmic bias and complexity",
+        "Testing complex AI systems"
+      ]
+    },
+    {
+      "title": "Methods and Techniques for Testing AI Systems",
+      "day": "Day 3",
+      "points": [
+        "Adversarial attacks and data poisoning",
+        "Pairwise, back-to-back, A/B, and metamorphic testing",
+        "Test technique selection"
+      ]
+    },
+    {
+      "title": "Test Environments for AI Systems",
+      "day": "Day 4",
+      "points": [
+        "Setup and considerations for test environments",
+        "Virtual test environments for AI testing"
+      ]
+    },
+    {
+      "title": "Using AI for Testing",
+      "day": "Day 4",
+      "points": [
+        "AI technologies for testing",
+        "AI in defect analysis, test case generation",
+        "AI in defect prediction and UI testing"
+      ]
+    },
+    {
+      "title": "Certification Exam",
+      "day": "Day 4 at 4 PM",
+      "points": [
+        "1 hour, 65% correct answers required - Multiple-choice questionnaire, 40 questions"
+      ]
+    }
+  ],
+  "practice": "This training includes exercises and practical work, accounting for 30% of the course, designed to enhance the understanding of key concepts and ensure hands-on experience with AI and machine learning testing techniques.",
+  "exam": "Certification Exam (Day 4 at 4 PM): 1 hour, 65% correct answers required - Multiple-choice questionnaire, 40 questions",
+  "trainer": "The experts who lead our training or those organized with a partner are specialists in the subjects covered. They are validated by our internal teams in terms of both business knowledge and teaching skills for each course they teach. They have a minimum of five to ten years of experience in their field and hold or have held positions covering these topics in the industry.",
+  "other": [
+    {
+      "title": "Languages",
+      "text": "EN & FR"
+    }
+  ]
+}

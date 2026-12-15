@@ -1,0 +1,67 @@
+{
+  "id": "istqb-agile-extension-level",
+  "pdfLanguage": "fr",
+  "tagline": "Ce cours vous enseigne les compétences essentielles pour appliquer les fondamentaux du test logiciel dans un projet Agile.",
+  "intro": "Ce cours vous permettra de comprendre le rôle du testeur et de mettre en œuvre les fondamentaux du test logiciel dans un projet Agile. Les apprenants seront capables d'appliquer les techniques spécifiques et les bonnes pratiques du test mises en œuvre dans le cadre d'un projet Agile. Ils seront également en mesure d'obtenir la certification \"ISTQB Agile Tester\".",
+  "duration": "2 jours",
+  "objectivesLead": "Le cours comprend des exercices pratiques pour illustrer les sujets abordés et offre aux stagiaires l’occasion d’apprendre comment :",
+  "objectives": [
+    "Connaître la terminologie propre aux tests en environnement Agile.",
+    "Comprendre le rôle d'un testeur dans une équipe Agile.",
+    "Maîtriser les bonnes pratiques du test dans un projet Agile.",
+    "Se préparer et passer l'examen de certification \"ISTQB Agile Tester\""
+  ],
+  "prerequisites": "La formation nécessite au préalable d’être certifié ISTQB Testeur Certifié Niveau Fondation.",
+  "audience": "Ce cours est idéal pour toutes personnes impliquées dans des projets de test de logiciels tel que : Professionnels du test, développeurs ou toute personne souhaitant évoluer vers la gestion de projets de tests logiciels…",
+  "modules": [
+    {
+      "title": "Développement de logiciels en environnement Agile",
+      "day": null,
+      "points": [
+        "Les principes fondamentaux du développement en environnement agile",
+        "Les approches agiles",
+        "Notion de \"feedback\" précoce et fréquent"
+      ]
+    },
+    {
+      "title": "Principes, pratiques et processus fondamentaux du test agile",
+      "day": null,
+      "points": [
+        "Les différences entre les tests dans les approches traditionnelles et agiles",
+        "État des tests dans les projets Agiles",
+        "Rôle et compétences d’un testeur dans une équipe agile"
+      ]
+    },
+    {
+      "title": "Méthodes, techniques et outils de tests agiles",
+      "day": null,
+      "points": [
+        "Le développement piloté par les tests.",
+        "La pyramide des tests.",
+        "Quadrants de test, niveaux de test et types de test.",
+        "Le rôle d'un testeur.",
+        "Évaluation des risques qualité produit et estimation de l'effort de test.",
+        "Techniques dans les projets Agiles.",
+        "Outils dans les projets Agiles."
+      ]
+    },
+    {
+      "title": "Développement",
+      "day": null,
+      "points": [
+        "Évaluer les risques qualité et estimer l’effort de test",
+        "Techniques en projets Agile",
+        "Outils en projets Agile"
+      ]
+    }
+  ],
+  "practice": "Ce cours repose sur une alternance entre exercices pratiques et enseignements de méthodes et concepts fondamentaux.",
+  "exam": null,
+  "trainer": "Les experts qui animent nos formations ou celles que nous organisons avec un partenaire sont des spécialistes des matières abordées. Ils sont validés par nos équipes en interne tant sur le plan des connaissances métiers que celui de la pédagogie, et ce pour chaque cours qu’ils enseignent. Ils ont au minimum cinq à dix années d’expérience dans leur domaine et occupent ou ont occupé des postes couvrant les sujets en entreprise.",
+  "other": [
+    {
+      "title": "Langues",
+      "text": "EN & FR"
+    }
+  ]
+}

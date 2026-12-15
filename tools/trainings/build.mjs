@@ -468,7 +468,9 @@ function updateCatalogue(content, lang) {
   const file = path.join(ROOT, lang === 'en' ? 'en' : '', 'training', 'index.html');
   let markup = fs.readFileSync(file, 'utf8');
   const grid = catalogueGrid(content, lang);
-  if (markup.includes('<!-- trainings:grid -->')) {
+  if (markup.includes('<!-- formations:catalogue -->')) {
+    // The FR catalogue is the new grid written by tools/trainings/modern.py (run below).
+  } else if (markup.includes('<!-- trainings:grid -->')) {
     markup = markup.replace(/<!-- trainings:grid -->[\s\S]*?<!-- \/trainings:grid -->/, grid);
   } else {
     const start = markup.indexOf('<div class="elementor-posts-container');
@@ -552,6 +554,8 @@ export function build({ today = new Date().toISOString().slice(0, 10), content =
   // On Windows "python3" is the Microsoft Store stub (exit 9009); the installed interpreter is "python".
   const python = process.platform === 'win32' ? 'python' : 'python3';
   execFileSync(python, [path.join(ROOT, 'tools', 'export', 'components.py'), ...pages], { cwd: ROOT, stdio: 'ignore' });
+  // French catalogue (grid) and training pages: new « Formations » blocks, see tools/trainings/modern.py.
+  execFileSync(python, [path.join(ROOT, 'tools', 'trainings', 'modern.py')], { cwd: ROOT, stdio: 'ignore' });
   return written;
 }
 
