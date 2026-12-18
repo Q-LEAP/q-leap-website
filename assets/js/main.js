@@ -1254,7 +1254,9 @@
       return data;
     };
     const missing = (form) => [...form.querySelectorAll('[required], [aria-required="true"]')]
-      .filter((field) => (field.type === 'checkbox' ? !field.checked : field.type === 'file' ? !field.files.length : !field.value.trim()));
+      .filter((field) => (field.type === 'checkbox' ? !field.checked
+        : field.type === 'radio' ? !form.querySelector(`input[name="${field.name}"]:checked`)
+          : field.type === 'file' ? !field.files.length : !field.value.trim()));
     const send = async (data) => {
       const timeout = [...data.values()].some((value) => value instanceof File) ? FORM_TIMEOUT_WITH_FILE : FORM_TIMEOUT;
       const response = await fetch(FORM_ENDPOINT,
@@ -1440,6 +1442,14 @@
           const zone = empty[0].qlZone;
           if (zone) { zone.classList.add('awsm-form-drag-and-drop-invalid-control'); zone.focus(); return; }
           empty[0].reportValidity?.(); empty[0].focus(); return;
+        }
+        // Q-Leap cannot sponsor work permits: an applicant who needs one is told so and nothing is
+        // sent, which keeps those applications out of the recruiting mailbox.
+        if (form.querySelector('input[name="ql_work_permit"]:checked')?.value === 'Non') {
+          show(`<p>${t(
+            "Merci de votre intérêt. Nous ne sommes malheureusement pas en mesure de sponsoriser de permis de travail pour le moment : nous ne pouvons donc pas donner suite à votre candidature.",
+            'Thank you for your interest. Unfortunately we are not able to sponsor work permits at the moment, so we cannot process your application.')}</p>`);
+          return;
         }
         const data = collect(form, spontaneous ? 'Candidature spontanée' : `Candidature : ${title}`, spontaneous ? 'Candidature spontanée' : 'Candidature à une offre',
           { type: 'job', topic: spontaneous ? '' : title });
