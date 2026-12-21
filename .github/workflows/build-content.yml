@@ -16,6 +16,10 @@ on:
       - 'tools/search/**'
       - 'tools/seo/**'
   workflow_dispatch:
+  # Every night: sessions that ended drop out of the pages, the home pages and the calendars
+  # (tools/trainings/calendar.mjs), and out of the structured data, without anyone having to save.
+  schedule:
+    - cron: '15 3 * * *'
 
 permissions:
   contents: write

@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateCalendars } from './calendar.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -549,6 +550,8 @@ export function build({ today = new Date().toISOString().slice(0, 10), content =
   }
   updateCatalogue(content, 'fr');
   updateCatalogue(content, 'en');
+  // Home pages and training calendars: « Sessions de formation à venir » from the same sessions.
+  updateCalendars({ today, content });
   // Same post-processing as the exported pages: stylesheets in WordPress order, rendered forms, etc.
   const pages = [...written.map((dir) => path.join(dir, 'index.html')), 'training/index.html', 'en/training/index.html'];
   // On Windows "python3" is the Microsoft Store stub (exit 9009); the installed interpreter is "python".

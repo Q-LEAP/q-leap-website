@@ -919,6 +919,31 @@
     });
   }
 
+  // Sessions written by the build (tools/trainings/calendar.mjs and build.mjs) carry their end date:
+  // one that ended since the last build is hidden here, with its month heading if it is left empty,
+  // so a past session is never shown as upcoming even before the nightly rebuild.
+  function initPastSessions() {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const show = (element, visible) => { element.hidden = !visible; };
+    document.querySelectorAll('[data-session-end]').forEach((session) => {
+      if (session.dataset.sessionEnd < today) show(session, false);
+    });
+    document.querySelectorAll('.tribe-events-calendar-list').forEach((list) => {
+      list.querySelectorAll('[data-session-month]').forEach((heading) => {
+        let next = heading.nextElementSibling;
+        let visible = false;
+        while (next && !next.matches('[data-session-month], [data-session-empty]')) {
+          if (next.matches('[data-session-end]') && !next.hidden) visible = true;
+          next = next.nextElementSibling;
+        }
+        show(heading, visible);
+      });
+      const empty = list.querySelector('[data-session-empty]');
+      if (empty) show(empty, !list.querySelector('[data-session-end]:not([hidden])'));
+    });
+  }
+
   // Training sessions (child theme custom-script.js): « S'inscrire » fills the registration form's
   // hidden fields with the session id, the training name and the start date.
   function initSessionRegistration() {
@@ -1522,6 +1547,7 @@
   initEventsBreakpoints();
   initGalleries();
   initTyped();
+  initPastSessions();
   initSessionRegistration();
   initContactFormStyles();
   initPhoneFields();
