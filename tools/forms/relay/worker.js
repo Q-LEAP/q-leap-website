@@ -29,6 +29,9 @@ const ALLOWED_EXTENSIONS = ['pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'jpg', 'j
 const MAX_FIELDS = 60;
 const MAX_FIELD_LENGTH = 10000;
 const MAX_TOPIC_LENGTH = 150;
+// Abuse limits (overLimit): forms an hour per sending address, acknowledgements an hour in all.
+const MAX_FORMS_PER_HOUR = 10;
+const MAX_REPLIES_PER_HOUR = 30;
 // White Q-Leap logo for the acknowledgement header, served by the site (1382×414, shown at 140×42).
 const LOGO_URL = 'https://q-leap.eu/assets/images/2020/07/q-leap-logo-blanc.png';
 
@@ -92,6 +95,11 @@ export default {
     if (request.method === 'GET' && url.pathname === '/health') return health(env, cors);
     if (request.method !== 'POST' || url.pathname !== '/') return json({ ok: false, error: 'Not found' }, 404, cors);
     if (!cors['Access-Control-Allow-Origin']) return json({ ok: false, error: 'Origin not allowed' }, 403, cors);
+    // The Origin check only stops browsers: a script can send any Origin. So each address may send
+    // only a few forms an hour (MAX_FORMS_PER_HOUR); a visitor never comes near it.
+    if (await overLimit(env, `ip:${clientKey(request.headers.get('CF-Connecting-IP'))}`, MAX_FORMS_PER_HOUR)) {
+      return json({ ok: false, error: 'Too many requests' }, 429, cors);
+    }
 
     let form;
     try {
@@ -133,7 +141,10 @@ export default {
       console.error('Brevo send failed:', error.message);
       return json({ ok: false, error: 'Sending failed' }, 502, cors);
     }
-    const reply = visitor && env.AUTOREPLY !== 'off' && autoreply(instructions);
+    // The acknowledgement goes to an address typed in the form, so it is the part someone could abuse
+    // to mail strangers in Q-Leap's name: at most one a day per address, and a few an hour in all.
+    const wanted = visitor && env.AUTOREPLY !== 'off' && autoreply(instructions);
+    const reply = wanted && !(await overLimit(env, 'replies', MAX_REPLIES_PER_HOUR)) && (await firstReplyToday(env, visitor)) ? wanted : null;
     if (reply) {
       try {
         await sendMail(env, { to: visitor, subject: reply.subject, replyTo: team, html: reply.html, attachments: [] });
@@ -201,6 +212,43 @@ function autoreply(instructions) {
 <tr><td style="padding:16px 28px;border-top:1px solid #e5e5ea;font-size:12px;line-height:1.5;color:#777">${texts.automatic}<br>Q-Leap · 10B, rue des Mérovingiens · L-8070 Bertrange · +352 20 21 17 · <a href="https://q-leap.eu/" style="color:#6d28d9">q-leap.eu</a></td></tr>
 </table></div>`;
   return { subject: `${kind.subject} – Q-Leap`, html };
+}
+
+// The sender's address for the limits: an IPv6 address counts by its /64, which one machine can
+// rotate through freely.
+function clientKey(ip) {
+  if (!ip) return 'unknown';
+  if (!ip.includes(':')) return ip;
+  const full = ip.includes('::') ? ip.replace('::', ':' + '0:'.repeat(9 - ip.split(':').length)).replace(/^:|:$/g, '') : ip;
+  return full.split(':').slice(0, 4).join(':') + '::/64';
+}
+
+// Counters in the LIMITS KV namespace, one key per hour (absent in tests and local runs: no limit).
+// KV is eventually consistent, so a burst may get a little past a limit: they stop abuse, not a visitor.
+async function overLimit(env, name, max) {
+  if (!env.LIMITS) return false;
+  const key = `${name}:${new Date().toISOString().slice(0, 13)}`;
+  try {
+    const count = Number(await env.LIMITS.get(key)) || 0;
+    if (count >= max) return true;
+    await env.LIMITS.put(key, String(count + 1), { expirationTtl: 7200 });
+  } catch (error) {
+    console.error('Limits store unavailable:', error.message); // never block the site's forms for it
+  }
+  return false;
+}
+
+// One acknowledgement a day per address.
+async function firstReplyToday(env, address) {
+  if (!env.LIMITS) return true;
+  const key = `replied:${address.toLowerCase()}`;
+  try {
+    if (await env.LIMITS.get(key)) return false;
+    await env.LIMITS.put(key, '1', { expirationTtl: 86400 });
+  } catch (error) {
+    console.error('Limits store unavailable:', error.message);
+  }
+  return true;
 }
 
 function corsHeaders(origin, env) {

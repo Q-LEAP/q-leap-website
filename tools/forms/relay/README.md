@@ -50,3 +50,11 @@ injection, size and type limits, origins, Brevo failure, health). No account nee
 Brevo free plan: 300 e-mails a day, i.e. about 150 forms with their acknowledgement. Attachments: PDF, Word, ODT, RTF, TXT, JPEG or PNG, 4 MB per
 file (Brevo's limit) and 8 MB per form; beyond that the site offers the e-mail fallback right away
 (CV attached by hand). Only the origins listed in `ALLOWED_ORIGINS` (and localhost) may post.
+
+## Limites anti-abus (2026-12-21)
+
+Le contrôle d'origine ne bloque que les navigateurs : un script peut envoyer n'importe quel `Origin`. Le relais limite donc :
+- **10 formulaires par heure et par adresse IP** (une adresse IPv6 compte pour tout son /64), au-delà : réponse 429, rien n'est envoyé, le site propose l'envoi par e-mail ;
+- **l'accusé de réception** : une fois par jour et par adresse, et 30 par heure au total. La demande arrive toujours à l'équipe.
+
+Les compteurs sont dans le namespace KV `qleap-forms-limits` (binding `LIMITS`, voir `wrangler.toml`). Pour débloquer une adresse pendant des tests : `npx wrangler kv key list --namespace-id 81ca90e662394b5882dd284058be4530 --remote`, puis `kv key delete` sur la clé `ip:…`.

@@ -15,3 +15,10 @@ SENDER_EMAIL = "bot@q-leap.eu" # already a verified sender in Q-Leap's Brevo acc
 SENDER_NAME = "Site q-leap.eu"
 ALLOWED_ORIGINS = "https://q-leap.eu,https://www.q-leap.eu,https://q-leap.github.io"
 # Secret, never in this file: npx wrangler secret put BREVO_API_KEY
+
+# Abuse limits (worker.js, overLimit / firstReplyToday): forms per sending address and
+# acknowledgements, counted in this KV namespace (created 2026-12-21). The Workers rate limiting
+# binding was tried first but never refused anything on this account.
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "81ca90e662394b5882dd284058be4530"

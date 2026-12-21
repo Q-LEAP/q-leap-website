@@ -192,6 +192,37 @@ test('health: OK only when the domain is authenticated', async () => {
   brevo.domain = { status: 200, body: { domain: 'q-leap.eu', verified: true, authenticated: true } };
 });
 
+// Abuse limits, with a fake KV namespace: past the hourly limit the address gets a 429 and nothing
+// is sent; the acknowledgement goes once a day per address, the team gets every request.
+const kv = () => { const store = new Map(); return { get: async (k) => store.get(k) ?? null, put: async (k, v) => { store.set(k, v); } }; };
+const contactForm = () => {
+  const form = new FormData();
+  form.append('Message', 'Bonjour');
+  form.append('_replyto', 'visiteur@example.com');
+  form.append('_autoreply', 'contact');
+  return form;
+};
+const from = (limited, ip = '203.0.113.9') => worker.fetch(new Request('https://relay.test/', { method: 'POST', body: contactForm(), headers: { Origin: SITE, 'CF-Connecting-IP': ip } }), limited);
+test('limit per address: 429 past 10 forms an hour, nothing sent', async () => {
+  const limited = { ...env, LIMITS: kv() };
+  for (let i = 0; i < 10; i += 1) assert.equal((await from(limited)).status, 200);
+  const before = sent.length;
+  assert.equal((await from(limited)).status, 429);
+  assert.equal(sent.length, before);
+  assert.equal((await from(limited, '198.51.100.7')).status, 200); // another address is not affected
+});
+test('IPv6: the whole /64 counts as one address', async () => {
+  const limited = { ...env, LIMITS: kv() };
+  for (let i = 0; i < 10; i += 1) assert.equal((await from(limited, `2001:db8:1:2::${i + 1}`)).status, 200);
+  assert.equal((await from(limited, '2001:db8:1:2:ffff::9')).status, 429);
+});
+test('one acknowledgement a day per address; the team still gets each request', async () => {
+  const limited = { ...env, LIMITS: kv() };
+  await from(limited);
+  await from(limited, '198.51.100.7');
+  assert.deepEqual(sent.map((mail) => mail.to[0].email), ['digital@q-leap.eu', 'visiteur@example.com', 'digital@q-leap.eu']);
+});
+
 let failed = 0;
 for (const [name, run] of tests) {
   sent = [];
