@@ -64,7 +64,7 @@
 
 /* Repères */
 .qa-proof { background: #fff; border-bottom: 1px solid var(--qa-line); }
-.qa-proof__list { display: grid; grid-template-columns: repeat(4, 1fr); }
+.qa-proof__list { display: grid; grid-template-columns: repeat(3, 1fr); }
 .qa-proof__list li { padding: 30px 24px; border-left: 1px solid var(--qa-line); }
 .qa-proof__list li:first-child { border-left: 0; padding-left: 0; }
 .qa-proof__list b { display: block; font-size: 32px; line-height: 1.1; color: var(--qa-blue); }
